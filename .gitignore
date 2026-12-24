@@ -1,0 +1,9 @@
+# JetBrains (PhpStorm, WebStorm)
+/.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
