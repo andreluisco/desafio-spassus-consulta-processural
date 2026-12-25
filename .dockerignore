@@ -1,0 +1,27 @@
+# Git and editors
+.git
+.gitignore
+.editorconfig
+.idea
+**/.DS_Store
+
+# Docker files
+.dockerignore
+.docker/php/Dockerfile
+compose.yaml
+compose.*.yaml
+
+# Local files that must not enter the image
+.env
+.env.local
+.env.*.local
+_reference
+Sources
+
+# Generated inside the container
+node_modules
+var
+vendor
+
+# Docs
+*.md
