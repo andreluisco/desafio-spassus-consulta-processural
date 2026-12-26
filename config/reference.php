@@ -501,6 +501,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         html_to_text_converter?: scalar|Param|null, // A service implementing the "Symfony\Component\Mime\HtmlToTextConverter\HtmlToTextConverterInterface". // Resolved at compile time // Default: null
  *     },
  * }
+ * @psalm-type StimulusConfig = array{
+ *     controller_paths?: list<scalar|Param|null>,
+ *     controllers_json?: scalar|Param|null, // Default: "%kernel.project_dir%/assets/controllers.json"
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -512,6 +516,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
  *     twig?: TwigConfig,
+ *     stimulus?: StimulusConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -523,6 +528,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
+ *         stimulus?: StimulusConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -535,6 +541,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
+ *         stimulus?: StimulusConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -547,6 +554,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
+ *         stimulus?: StimulusConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

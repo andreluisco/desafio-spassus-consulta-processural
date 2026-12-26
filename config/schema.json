@@ -3237,6 +3237,35 @@
                     "utf8": true
                 }
             },
+            "stimulus": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "controller_paths": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "%kernel.project_dir%/assets/controllers"
+                        ]
+                    },
+                    "controllers_json": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.project_dir%/assets/controllers.json"
+                    }
+                },
+                "additionalProperties": false
+            },
             "twig": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -3471,6 +3500,9 @@
         "router": {
             "$ref": "#/$defs/nodes/router"
         },
+        "stimulus": {
+            "$ref": "#/$defs/nodes/stimulus"
+        },
         "twig": {
             "$ref": "#/$defs/nodes/twig"
         }
@@ -3496,6 +3528,9 @@
                 },
                 "router": {
                     "$ref": "#/$defs/nodes/router"
+                },
+                "stimulus": {
+                    "$ref": "#/$defs/nodes/stimulus"
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
