@@ -14,5 +14,6 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
 COPY .docker/php/php.ini $PHP_INI_DIR/conf.d/app.ini
+COPY .docker/php/Caddyfile /etc/frankenphp/Caddyfile
 
 WORKDIR /app
