@@ -1,0 +1,16 @@
+# Development only: hot_reload is not safe in production
+{$SERVER_NAME}
+
+mercure {
+    anonymous
+}
+
+root public/
+
+php_server {
+    hot_reload {
+        watch src/**/*.{php,twig}
+        watch config/**/*.yaml
+        watch assets/**/*.{js,css}
+    }
+}
