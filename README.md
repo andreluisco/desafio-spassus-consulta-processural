@@ -46,7 +46,13 @@ Não é necessário instalar PHP, Composer ou PostgreSQL na máquina.
    docker compose up -d --build --wait
    ```
 
-4. Acesse http://localhost:8080 (ou na porta definida em `LOCAL_PORT`)
+4. Instale as dependências do PHP:
+
+   ```bash
+   docker compose exec web composer install
+   ```
+
+5. Acesse http://localhost:8080 (ou na porta definida em `LOCAL_PORT`)
 
 ### Configuração
 
