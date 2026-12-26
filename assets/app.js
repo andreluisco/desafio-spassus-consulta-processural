@@ -1,4 +1,3 @@
-import './stimulus_bootstrap.js';
 /*
  * Welcome to your app's main JavaScript file!
  *
@@ -7,4 +6,6 @@ import './stimulus_bootstrap.js';
  */
 import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './styles/app.css';
+
+import './app.css';
+import './core/stimulus.js';
