@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../schema.json
+twig:
+    file_name_pattern: '*.twig'
+    paths:
+        '%kernel.project_dir%/src/LegalCase/Presentation/Views': LegalCase
+when@test:
+    twig:
+        strict_variables: true
