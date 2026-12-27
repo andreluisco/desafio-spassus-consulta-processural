@@ -35,5 +35,59 @@
                 </table>
             </div>
         </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                InputText
+            </h2>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <twig:InputText
+                        label="Placeholder"
+                        name="preview-placeholder"
+                        placeholder="Nome da parte"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:InputText
+                        label="Icon"
+                        name="preview-icon"
+                        icon="search"
+                        placeholder="Nome da parte"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:InputText
+                        label="Filled"
+                        name="preview-filled"
+                        icon="search"
+                        value="Maria Fictícia"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:InputText
+                        label="Disabled"
+                        name="preview-disabled"
+                        icon="search"
+                        value="Maria Fictícia"
+                        :disabled="true"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:InputText
+                        label="Error"
+                        name="preview-error"
+                        icon="search"
+                        value="Ma"
+                        error="Informe ao menos 3 letras."
+                    />
+                </div>
+            </div>
+        </section>
     </main>
 {% endblock %}

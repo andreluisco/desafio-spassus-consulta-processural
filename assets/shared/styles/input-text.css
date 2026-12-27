@@ -1,0 +1,79 @@
+/* Label */
+.form-label {
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font: var(--small-semibold);
+}
+
+/* Box: holds the icon and the input */
+.input-group {
+    /* removes the Bootstrap borders inside the box */
+    --bs-border-width: 0px;
+
+    align-items: center;
+    min-height: 44px;
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+
+    &:focus-within {
+        border-color: var(--bg-primary);
+        box-shadow: var(--focus-ring);
+    }
+
+    &:has(.is-invalid) {
+        border-color: var(--status-erro-text);
+    }
+
+    &:has(:disabled) {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+/* Icon */
+.input-group .input-group-text {
+    padding: 0 0 0 13px;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1;
+
+    .bi {
+        display: flex;
+    }
+
+    + .form-control {
+        padding-left: 10px;
+    }
+}
+
+/* Input */
+.input-group .form-control {
+    padding: 9px 13px;
+    color: var(--text-primary);
+
+    &,
+    &:focus,
+    &:disabled,
+    &.is-invalid,
+    &.is-invalid:focus {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    &::placeholder {
+        color: var(--text-muted);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+}
+
+/* Error message */
+.invalid-feedback {
+    margin-top: 6px;
+    color: var(--status-erro-text);
+    font: var(--small-regular);
+}
