@@ -32,12 +32,21 @@ final class Button
     public ?string $icon = null;
     public bool $iconOnly = false;
 
-    public function mount(?string $variant = null, bool $iconOnly = false): void
-    {
-        $default = $iconOnly ? self::DEFAULT_ICON_VARIANT : self::DEFAULT_VARIANT;
+    public function mount(
+        ?string $variant = null,
+        bool $iconOnly = false
+    ): void {
+        $default = $iconOnly
+            ? self::DEFAULT_ICON_VARIANT
+            : self::DEFAULT_VARIANT;
 
         $this->iconOnly = $iconOnly;
-        $this->variant = in_array($variant, self::VARIANTS, true) ? $variant : $default;
+
+        $this->variant = in_array(
+            $variant,
+            self::VARIANTS,
+            true
+        ) ? $variant : $default;
     }
 
     #[PostMount]

@@ -3,7 +3,37 @@
 {% block title %}Consulta Processual{% endblock %}
 
 {% block body %}
-    <main>
-        <h1>Consulta Processual</h1>
+    <main class="container py-5">
+        <h1 class="mb-4">Consulta Processual</h1>
+
+        {# Temporary: components preview, remove when building the real page #}
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">Button</h2>
+
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" style="--bs-table-bg: transparent">
+                    <thead>
+                    <tr>
+                        <th scope="col">Variant</th>
+                        <th scope="col">Label</th>
+                        <th scope="col">Icon and label</th>
+                        <th scope="col">Icon only</th>
+                        <th scope="col">Disabled</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for variant in ['primary', 'secondary', 'link'] %}
+                        <tr>
+                            <th scope="row">{{ variant }}</th>
+                            <td><twig:Button label="Buscar" :variant="variant" /></td>
+                            <td><twig:Button label="Buscar" icon="search" :variant="variant" /></td>
+                            <td><twig:Button label="Buscar" icon="search" :variant="variant" :iconOnly="true" /></td>
+                            <td><twig:Button label="Buscar" icon="search" :variant="variant" :disabled="true" /></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 {% endblock %}
