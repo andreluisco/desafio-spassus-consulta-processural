@@ -13,6 +13,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fontsource-variable/inter/index.min.css';
 import '@fontsource-variable/outfit/index.min.css';
 
+/* Icons */
+import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
 /* App Style */
 import './app.css';
 
