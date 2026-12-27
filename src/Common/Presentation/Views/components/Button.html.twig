@@ -1,0 +1,14 @@
+<button{{
+    attributes.defaults({
+        type: 'button',
+        class: 'btn btn-' ~ variant ~ (iconOnly ? ' btn-icon')
+    })
+}}>
+    {% if icon %}
+        <i class="bi bi-{{ icon }}" aria-hidden="true"></i>
+    {% endif %}
+
+    <span class="{{ iconOnly ? 'visually-hidden' : 'btn-label' }}">
+        {{ label }}
+    </span>
+</button>

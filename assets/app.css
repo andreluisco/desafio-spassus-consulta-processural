@@ -6,3 +6,6 @@
 
 /* TYPOGRAPHY */
 @import './core/styles/typography.css';
+
+/* SHARED COMPONENTS */
+@import './shared/styles/button.css';

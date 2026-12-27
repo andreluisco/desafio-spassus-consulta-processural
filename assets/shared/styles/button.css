@@ -1,0 +1,82 @@
+
+/* Base */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 17px; /* 12px 18px in Figma, minus the 1px border */
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font: var(--small-semibold);
+
+    .bi {
+        display: flex;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    &:focus-visible {
+        box-shadow: var(--focus-ring);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: auto; /* Bootstrap uses none, which hides the cursor */
+    }
+}
+
+/* Primary */
+.btn.btn-primary,
+.btn.btn-primary:disabled {
+    background-color: var(--bg-primary);
+    border-color: transparent;
+    color: var(--text-on-dark);
+
+    &:enabled:hover,
+    &:enabled:active {
+        background-color: var(--text-primary);
+        border-color: transparent;
+        color: var(--text-on-dark);
+    }
+}
+
+/* Secondary (outlined) */
+.btn.btn-secondary,
+.btn.btn-secondary:disabled {
+    background-color: var(--bg-surface);
+    border-color: var(--border-input);
+    color: var(--text-link);
+
+    &:enabled:hover,
+    &:enabled:active {
+        background-color: var(--bg-primary-subtle);
+        border-color: var(--border-input);
+        color: var(--text-link);
+    }
+}
+
+/* Link */
+.btn.btn-link,
+.btn.btn-link:disabled {
+    padding-inline: 3px;
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--text-link);
+    text-decoration: none;
+
+    &:enabled:hover,
+    &:enabled:active {
+        color: var(--text-primary);
+    }
+}
+
+/* Icon only */
+.btn.btn-icon,
+.btn.btn-icon:disabled {
+    min-height: 36px;
+    padding: 7px; /* 8px in Figma, minus the 1px border */
+}
