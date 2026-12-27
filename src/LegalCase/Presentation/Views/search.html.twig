@@ -89,5 +89,65 @@
                 </div>
             </div>
         </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                Select
+            </h2>
+
+            {% set options = {
+                '': 'Todas',
+                'em-andamento': 'Em andamento',
+                'aguardando-ato': 'Aguardando ato',
+                'baixado': 'Baixado',
+            } %}
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <twig:Select
+                        label="Default"
+                        name="preview-select"
+                        :options="options"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:Select
+                        label="Selected"
+                        name="preview-selected"
+                        value="baixado"
+                        :options="options"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:Select
+                        label="Disabled"
+                        name="preview-select-disabled"
+                        :disabled="true"
+                        :options="options"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:Select
+                        label="Error"
+                        name="preview-select-error"
+                        error="Escolha uma situação."
+                        :options="options"
+                    />
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <twig:Select
+                        label="Hidden label"
+                        name="preview-hidden-label"
+                        :hideLabel="true"
+                        :options="options"
+                    />
+                </div>
+            </div>
+        </section>
+
     </main>
 {% endblock %}
