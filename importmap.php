@@ -24,6 +24,8 @@
  * }>
  */
 return [
+    '@fontsource-variable/inter/index.min.css' => ['version' => '6.0.0', 'type' => 'css'],
+    '@fontsource-variable/outfit/index.min.css' => ['version' => '6.0.0', 'type' => 'css'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@popperjs/core' => ['version' => '2.11.8'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],

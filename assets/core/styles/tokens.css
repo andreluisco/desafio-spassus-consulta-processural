@@ -63,6 +63,17 @@
     --status-erro-bg: var(--bootstrap-red-100);
     --status-erro-text: var(--bootstrap-red-700);
 
+    /* Font */
+    --font-heading: 'Outfit Variable', sans-serif;
+    --font-body: 'Inter Variable', sans-serif;
+
+    /* Text styles */
+    --display-indicador: 700 1.75rem/2rem var(--font-heading);
+    --body-medium: 500 1rem/1.5rem var(--font-body);
+    --small-regular: 400 0.875rem/1.25rem var(--font-body);
+    --small-semibold: 600 0.875rem/1.25rem var(--font-body);
+    --caption: 500 0.75rem/1rem var(--font-body);
+
     /* Radius */
     --radius-sm: 6px;
     --radius-md: 10px;

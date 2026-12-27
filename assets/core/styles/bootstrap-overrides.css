@@ -14,6 +14,9 @@
     --bs-tertiary-bg: var(--bg-subtle);
     --bs-tertiary-bg-rgb: 246, 247, 250;
 
+    /* Font */
+    --bs-body-font-family: var(--font-body);
+
     /* Text */
     --bs-body-color: var(--text-primary);
     --bs-body-color-rgb: 6, 26, 63;
