@@ -25,6 +25,10 @@ final class IndicatorCard
 
     public function mount(?string $variant = null): void
     {
+        /**
+         * Check if its in the variant list
+         * If not, fallback to default variant
+         */
         $this->variant = in_array(
             $variant,
             self::VARIANTS,

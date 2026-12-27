@@ -149,5 +149,47 @@
             </div>
         </section>
 
+        <section class="mb-4">
+            <h2 class="mb-3">
+                IndicatorCard
+            </h2>
+
+            <div class="row g-3 g-lg-4">
+                <div class="col-6 col-lg-3">
+                    <twig:IndicatorCard
+                        label="Processos"
+                        icon="folder2"
+                        :value="1248"
+                    />
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <twig:IndicatorCard
+                        label="Em andamento"
+                        icon="arrow-repeat"
+                        variant="info"
+                        :value="328"
+                    />
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <twig:IndicatorCard
+                        label="Aguardando ato"
+                        icon="hourglass-split"
+                        variant="warning"
+                        :value="632"
+                    />
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <twig:IndicatorCard
+                        label="Baixados"
+                        icon="check-circle"
+                        variant="success"
+                        :value="288"
+                    />
+                </div>
+            </div>
+        </section>
     </main>
 {% endblock %}

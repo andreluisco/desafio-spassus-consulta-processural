@@ -1,0 +1,57 @@
+/* Card */
+.indicator-card {
+    border-color: var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+
+    .card-body {
+        gap: 10px;
+        padding: 14px 12px;
+
+        @media (min-width: 768px) {
+            padding: 20px;
+        }
+    }
+}
+
+/* Icon: the variant defines its colours */
+.indicator-card-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    line-height: 1;
+
+    .indicator-card-neutral & {
+        background-color: var(--bg-subtle);
+        color: var(--text-link);
+    }
+
+    .indicator-card-info & {
+        background-color: var(--status-andamento-bg);
+        color: var(--status-andamento-text);
+    }
+
+    .indicator-card-warning & {
+        background-color: var(--status-aguardando-bg);
+        color: var(--status-aguardando-text);
+    }
+
+    .indicator-card-success & {
+        background-color: var(--status-baixado-bg);
+        color: var(--status-baixado-text);
+    }
+}
+
+/* Number */
+.indicator-card-value {
+    margin-bottom: 2px;
+    color: var(--text-primary);
+    font: var(--display-indicador);
+}
+
+/* Label */
+.indicator-card-label {
+    color: var(--text-secondary);
+    font: var(--small-regular);
+}

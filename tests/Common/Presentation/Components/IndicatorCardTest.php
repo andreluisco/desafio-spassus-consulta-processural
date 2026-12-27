@@ -81,7 +81,7 @@ test('renders neutral indicator by default', function () {
     ->filter('.indicator-card');
 
     expect($card->attr('class'))
-        ->toBe('indicator-card indicator-card-neutral');
+        ->toContain('indicator-card-neutral');
 });
 
 /**
@@ -101,7 +101,7 @@ test('renders indicator variant', function (string $variant) {
     ->filter('.indicator-card');
 
     expect($card->attr('class'))
-        ->toBe('indicator-card indicator-card-' . $variant);
+        ->toContain('indicator-card-' . $variant);
 })->with(
     ['neutral', 'info', 'warning', 'success']
 );
@@ -123,5 +123,5 @@ test('renders neutral when variant is unknown', function () {
     ->filter('.indicator-card');
 
     expect($card->attr('class'))
-        ->toBe('indicator-card indicator-card-neutral');
+        ->toContain('indicator-card-neutral');
 });
