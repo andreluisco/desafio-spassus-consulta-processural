@@ -1,0 +1,39 @@
+<div>
+    <label for="{{ name }}" class="form-label">
+        {{ label }}
+    </label>
+
+    <div class="input-group">
+        {% if icon %}
+            <span class="input-group-text">
+                <i
+                    class="bi bi-{{ icon }}"
+                    aria-hidden="true"
+                ></i>
+            </span>
+        {% endif %}
+
+        <input
+            id="{{ name }}"
+            {% if error %}
+                aria-invalid="true"
+                aria-describedby="{{ name }}-error"
+            {% endif %}
+            {{ attributes.defaults({
+                type: 'text',
+                name: name,
+                class: 'form-control'
+                ~ (error ? ' is-invalid' : '')
+            }) }}
+        />
+    </div>
+
+    {% if error %}
+        <div
+            id="{{ name }}-error"
+            class="invalid-feedback d-block"
+        >
+            {{ error }}
+        </div>
+    {% endif %}
+</div>
