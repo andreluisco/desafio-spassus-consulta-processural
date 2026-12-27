@@ -1,0 +1,42 @@
+<div>
+    <label
+        for="{{ name }}"
+        class="{{ hideLabel
+        ? 'visually-hidden'
+        : 'form-label'
+        }}"
+    >
+        {{ label }}
+    </label>
+    <div class="input-group">
+        <select
+            id="{{ name }}"
+            {% if error %}
+                aria-invalid="true"
+                aria-describedby="{{ name }}-error"
+            {% endif %}
+            {{ attributes.defaults({
+                name: name,
+                class: 'form-select'
+                ~ (error ? ' is-invalid' : '')
+            }) }}
+        >        {% for option, text in options %}
+            <option
+                value="{{ option }}"
+                {{ option == value ? 'selected' }}
+            >
+                {{ text }}
+            </option>
+        {% endfor %}
+        </select>
+    </div>
+
+    {% if error %}
+        <div
+            id="{{ name }}-error"
+            class="invalid-feedback d-block"
+        >
+            {{ error }}
+        </div>
+    {% endif %}
+</div>
