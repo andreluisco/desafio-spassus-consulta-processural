@@ -1,0 +1,89 @@
+/*
+ * Design tokens with sames names as Figma variables
+ */
+:root {
+    /* Primitives */
+    --brand-abyssal: #061a3f;
+    --brand-horizon: #29398e;
+    --brand-cyan: #0bc0ef;
+    --brand-brume: #f2f2f2;
+
+    /* Neutrals */
+    --neutral-white: #ffffff;
+    --neutral-gray-50: #f6f7fa;
+    --neutral-gray-200: #e1e5ee;
+    --neutral-gray-300: #c8cedc;
+    --neutral-gray-400: #8a93ab;
+    --neutral-gray-500: #5a6480;
+    --neutral-gray-700: #3a4560;
+
+    /* Branding */
+    --bootstrap-cyan-100: #cff4fc;
+    --bootstrap-cyan-800: #055160;
+    --bootstrap-yellow-100: #fff3cd;
+    --bootstrap-yellow-800: #664d03;
+    --bootstrap-green-100: #d1e7dd;
+    --bootstrap-green-700: #0f5132;
+    --bootstrap-red-100: #f8d7da;
+    --bootstrap-red-700: #842029;
+    --bootstrap-orange-600: #ca6510;
+
+    /* Background */
+    --bg-page: var(--brand-brume);
+    --bg-surface: var(--neutral-white);
+    --bg-subtle: var(--neutral-gray-50);
+    --bg-navbar: var(--brand-abyssal);
+    --bg-primary: var(--brand-horizon);
+    --bg-primary-subtle: var(--bootstrap-cyan-100);
+
+    /* Text */
+    --text-primary: var(--brand-abyssal);
+    --text-secondary: var(--neutral-gray-500);
+    --text-muted: var(--neutral-gray-400);
+    --text-link: var(--brand-horizon);
+    --text-on-dark: var(--neutral-white);
+
+    /* Border */
+    --border-default: var(--neutral-gray-200);
+    --border-input: var(--neutral-gray-300);
+
+    /* Accent */
+    --accent-cyan: var(--brand-cyan);
+
+    /* Icon */
+    --icon-favorito: var(--bootstrap-orange-600);
+
+    /* Statuses */
+    --status-andamento-bg: var(--bootstrap-cyan-100);
+    --status-andamento-text: var(--bootstrap-cyan-800);
+    --status-aguardando-bg: var(--bootstrap-yellow-100);
+    --status-aguardando-text: var(--bootstrap-yellow-800);
+    --status-baixado-bg: var(--bootstrap-green-100);
+    --status-baixado-text: var(--bootstrap-green-700);
+    --status-erro-bg: var(--bootstrap-red-100);
+    --status-erro-text: var(--bootstrap-red-700);
+
+    /* Font */
+    --font-heading: 'Outfit Variable', sans-serif;
+    --font-body: 'Inter Variable', sans-serif;
+
+    /* Text styles */
+    --display-indicador: 700 1.75rem/2rem var(--font-heading);
+    --body-medium: 500 1rem/1.5rem var(--font-body);
+    --small-regular: 400 0.875rem/1.25rem var(--font-body);
+    --small-semibold: 600 0.875rem/1.25rem var(--font-body);
+    --caption: 500 0.75rem/1rem var(--font-body);
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* Shadow and focus */
+    --shadow-card:
+        0 1px 2px color-mix(in srgb, var(--brand-abyssal) 4%, transparent),
+        0 4px 12px color-mix(in srgb, var(--brand-abyssal) 6%, transparent);
+    --shadow-overlay: 0 8px 32px color-mix(in srgb, var(--brand-abyssal) 18%, transparent);
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--brand-cyan) 50%, transparent);
+}
