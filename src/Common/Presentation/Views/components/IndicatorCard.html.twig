@@ -1,0 +1,18 @@
+<div {{ attributes.defaults({
+    class: 'indicator-card indicator-card-' ~ variant
+}) }}>
+    <span class="indicator-card-icon">
+        <i
+            class="bi bi-{{ icon }}"
+            aria-hidden="true"
+        ></i>
+    </span>
+    <div>
+        <p class="indicator-card-value">
+            {{ value | number_format(0, ',', '.') }}
+        </p>
+        <p class="indicator-card-label">
+            {{ label }}
+        </p>
+    </div>
+</div>
