@@ -189,6 +189,23 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         base_urls?: Param|string|list<scalar|Param|null>,
  *     }>,
  * }
+ * @psalm-type TypeInfoConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     aliases?: array<scalar|Param|null>,
+ * }
+ * @psalm-type PropertyAccessConfig = bool|array{ // Property access configuration
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     magic_call?: bool|Param, // Resolved at compile time // Default: false
+ *     magic_get?: bool|Param, // Resolved at compile time // Default: true
+ *     magic_set?: bool|Param, // Resolved at compile time // Default: true
+ *     throw_exception_on_invalid_index?: bool|Param, // Resolved at compile time // Default: false
+ *     throw_exception_on_invalid_property_path?: bool|Param, // Resolved at compile time // Default: true
+ *     wildcard_reads?: bool|Param, // Enables reading every element of a collection through a "[*]" wildcard. // Default: false
+ * }
+ * @psalm-type PropertyInfoConfig = bool|array{ // Property info configuration
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
+ * }
  * @psalm-type AssetMapperConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     paths?: Param|string|array<scalar|Param|null>,
@@ -406,9 +423,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     translator?: mixed,
  *     validation?: mixed,
  *     serializer?: mixed,
- *     property_access?: mixed,
- *     type_info?: mixed,
- *     property_info?: mixed,
+ *     property_access?: PropertyAccessConfig,
+ *     type_info?: TypeInfoConfig,
+ *     property_info?: PropertyInfoConfig,
  *     cache?: CacheConfig,
  *     web_link?: mixed,
  *     lock?: mixed,
@@ -505,6 +522,17 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     controller_paths?: list<scalar|Param|null>,
  *     controllers_json?: scalar|Param|null, // Default: "%kernel.project_dir%/assets/controllers.json"
  * }
+ * @psalm-type TwigComponentConfig = array{
+ *     defaults?: array<Param|string|array{ // Default: []
+ *         template_directory?: scalar|Param|null, // Default: "components"
+ *         name_prefix?: scalar|Param|null, // Default: ""
+ *     }>,
+ *     anonymous_template_directory?: scalar|Param|null, // Defaults to `components`
+ *     profiler?: bool|array{ // Enables the profiler for Twig Component
+ *         enabled?: bool|Param, // Default: "%kernel.debug%"
+ *         collect_components?: bool|Param, // Collect components instances // Default: true
+ *     },
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -512,11 +540,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     router?: RouterConfig,
  *     cache?: CacheConfig,
  *     asset?: AssetConfig,
+ *     type_info?: TypeInfoConfig,
+ *     property_access?: PropertyAccessConfig,
+ *     property_info?: PropertyInfoConfig,
  *     asset_mapper?: AssetMapperConfig,
  *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
  *     twig?: TwigConfig,
  *     stimulus?: StimulusConfig,
+ *     twig_component?: TwigComponentConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -524,11 +556,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         asset?: AssetConfig,
+ *         type_info?: TypeInfoConfig,
+ *         property_access?: PropertyAccessConfig,
+ *         property_info?: PropertyInfoConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
  *         stimulus?: StimulusConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -537,11 +573,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         asset?: AssetConfig,
+ *         type_info?: TypeInfoConfig,
+ *         property_access?: PropertyAccessConfig,
+ *         property_info?: PropertyInfoConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
  *         stimulus?: StimulusConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -550,11 +590,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         asset?: AssetConfig,
+ *         type_info?: TypeInfoConfig,
+ *         property_access?: PropertyAccessConfig,
+ *         property_info?: PropertyInfoConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
  *         stimulus?: StimulusConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,
