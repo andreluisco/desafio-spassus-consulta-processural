@@ -1,0 +1,41 @@
+/*
+ * Override Bootstrap defaults with CSS variables to match the design system
+ */
+:root {
+
+    /* Primary */
+    --bs-primary: var(--bg-primary);
+    --bs-primary-rgb: 41, 57, 142;
+    --bs-primary-bg-subtle: var(--bg-primary-subtle);
+
+    /* Background */
+    --bs-body-bg: var(--bg-page);
+    --bs-body-bg-rgb: 242, 242, 242;
+    --bs-tertiary-bg: var(--bg-subtle);
+    --bs-tertiary-bg-rgb: 246, 247, 250;
+
+    /* Text */
+    --bs-body-color: var(--text-primary);
+    --bs-body-color-rgb: 6, 26, 63;
+    --bs-secondary-color: var(--text-secondary);
+
+    /* Link */
+    --bs-link-color: var(--text-link);
+    --bs-link-color-rgb: 41, 57, 142;
+    --bs-link-hover-color: var(--text-primary);
+    --bs-link-hover-color-rgb: 6, 26, 63;
+
+    /* Border */
+    --bs-border-color: var(--border-default);
+    --bs-border-color-translucent: var(--border-default);
+
+    /* Error */
+    --bs-danger-bg-subtle: var(--status-erro-bg);
+    --bs-danger-text-emphasis: var(--status-erro-text);
+
+    /* Radius */
+    --bs-border-radius: var(--radius-md);
+    --bs-border-radius-sm: var(--radius-sm);
+    --bs-border-radius-lg: var(--radius-lg);
+    --bs-border-radius-pill: var(--radius-pill);
+}
