@@ -15,9 +15,9 @@ doctrine:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
         mappings:
-            App:
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
+            LegalCase:
+                dir: '%kernel.project_dir%/src/LegalCase/Domain'
+                prefix: 'App\LegalCase\Domain'
 
 when@test:
     doctrine:
