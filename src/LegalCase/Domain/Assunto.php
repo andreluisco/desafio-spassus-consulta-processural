@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'assunto')]
-class Subject
+class Assunto
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

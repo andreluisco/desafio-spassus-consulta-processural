@@ -4,19 +4,19 @@ namespace App\LegalCase\Domain;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Type of a movement: "Despacho"
+ * Class of a case: "Ação Civil Pública"
  */
 #[ORM\Entity]
-#[ORM\Table(name: 'tipo_movimento')]
-class MovementType
+#[ORM\Table(name: 'classe')]
+class Classe
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column(name: 'cod_tipo_mov')]
+    #[ORM\Column(name: 'cod_classe')]
     public private(set) int $code;
 
     public function __construct(
-        #[ORM\Column(name: 'descricao', length: 200)]
+        #[ORM\Column(name: 'descricao', length: 100)]
         public private(set) string $description,
     ) {
     }
