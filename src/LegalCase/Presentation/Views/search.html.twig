@@ -322,5 +322,32 @@
                 />
             </div>
         </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                TimelineItem
+            </h2>
+
+            <ol class="list-unstyled mb-0">
+                <twig:TimelineItem
+                    title="Despacho"
+                    description="Proferido despacho."
+                    :date="date('2026-11-17 14:32')"
+                    :current="true"
+                />
+
+                <twig:TimelineItem
+                    title="Conclusão ao juiz"
+                    description="Conclusos para decisão."
+                    :date="date('2026-11-14 09:15')"
+                />
+
+                <twig:TimelineItem
+                    title="Distribuição"
+                    description="Processo distribuído por sorteio."
+                    :date="date('2026-11-10 10:05')"
+                />
+            </ol>
+        </section>
     </main>
 {% endblock %}
