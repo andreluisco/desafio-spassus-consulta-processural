@@ -140,6 +140,10 @@ test('searches cases', function (
         new ProcessoFilters(party: 'JOÃO'),
         [3, 1],
     ],
+    'party without accent' => [
+        new ProcessoFilters(party: 'joao'),
+        [3, 1],
+    ],
     'situation' => [
         new ProcessoFilters(situation: Situacao::AguardandoAto),
         [2],

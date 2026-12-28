@@ -103,7 +103,8 @@ final readonly class DoctrineProcessoRepository
                 ->join('filterCp.party', 'filterParty')
                 ->where('filterCp.case = c')
                 ->andWhere(
-                    'LOWER(filterParty.name) LIKE LOWER(:party)'
+                    'LOWER(UNACCENT(filterParty.name))
+                    LIKE LOWER(UNACCENT(:party))'
                 );
 
             $query
