@@ -1,5 +1,6 @@
 <li {{ attributes.defaults({
-    class: 'timeline-item'
+    class: 'timeline-item position-relative'
+    ~ ' d-flex flex-column'
     ~ (current ? ' timeline-item-current' : '')
 }) }}>
     <p class="timeline-item-title mb-0">
