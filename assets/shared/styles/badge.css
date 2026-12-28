@@ -1,0 +1,36 @@
+/* Badge */
+.badge {
+    gap: 6px;
+    padding: 4px 10px;
+    font: var(--caption);
+
+    /* Dot: same colour as the text */
+    &::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: currentColor;
+        content: '';
+    }
+}
+
+/* Variants */
+.badge-neutral {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+}
+
+.badge-info {
+    background-color: var(--status-andamento-bg);
+    color: var(--status-andamento-text);
+}
+
+.badge-warning {
+    background-color: var(--status-aguardando-bg);
+    color: var(--status-aguardando-text);
+}
+
+.badge-success {
+    background-color: var(--status-baixado-bg);
+    color: var(--status-baixado-text);
+}
