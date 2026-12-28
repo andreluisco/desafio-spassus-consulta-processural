@@ -1,0 +1,66 @@
+/* Box */
+.search-filters {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+}
+
+/* Mobile: header that opens the fields */
+.search-filters .accordion-button {
+    gap: 10px;
+    padding: 16px;
+    border-radius: 15px; /* 16px of the box, minus the 1px border */
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-primary);
+    font: var(--small-semibold);
+
+    &:focus-visible {
+        box-shadow: var(--focus-ring);
+    }
+
+    .bi {
+        display: flex;
+        color: var(--text-link);
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    /* Arrow: Bootstrap turns it when the fields open */
+    &::after {
+        width: 16px;
+        height: 16px;
+        background: none;
+        content: '\f282';
+        font-family: bootstrap-icons, sans-serif;
+        font-size: 16px;
+        line-height: 1;
+    }
+}
+
+/* Fields */
+.search-filters-fields {
+    padding: 0 16px 16px;
+
+    @media (min-width: 768px) {
+        padding: 20px;
+    }
+
+    @media (min-width: 992px) {
+        padding: 24px;
+    }
+}
+
+.search-filters-situation > div {
+    @media (min-width: 992px) {
+        width: 220px;
+    }
+}
+
+/* Buttons */
+.search-filters-actions {
+    @media (max-width: 767.98px) {
+        gap: 12px;
+    }
+}

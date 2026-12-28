@@ -1,5 +1,6 @@
 /* Label */
 .form-label {
+    display: block;
     margin-bottom: 6px;
     color: var(--text-primary);
     font: var(--small-semibold);
