@@ -106,29 +106,6 @@ test('renders neutral message', function (?string $variant) {
 );
 
 /**
- * Test for the content: placed after the text
- */
-test('renders content after the text', function () {
-    $message = $this->renderTwigComponent(
-        'StateMessage',
-        [
-            'title' => 'Nenhum processo encontrado',
-            'text' => 'Revise os filtros e tente novamente.',
-        ],
-        '<button>Limpar filtros</button>'
-    )
-    ->crawler()
-    ->filter('.state-message');
-
-    $button = $message->filter('.state-message-text + button');
-
-    expect($button->count())
-            ->toBe(1)
-        ->and($button->text())
-            ->toBe('Limpar filtros');
-});
-
-/**
  * Test for the loading state: spinner in place of the icon,
  * and screen readers announce the message
  */

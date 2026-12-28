@@ -1,17 +1,18 @@
 <div {{ attributes.defaults({
-    class: 'state-message text-center'
+    class: 'state-message px-4 py-5 text-center'
+    ~ ' d-flex flex-column align-items-center'
     ~ ' state-message-' ~ variant,
     role: loading ? 'status' : false
 }) }}>
     {% if loading %}
         <span
-            class="state-message-spinner spinner-border"
+            class="state-message-spinner spinner-border m-2"
             aria-hidden="true"
         ></span>
     {% elseif icon %}
         <span
             class="state-message-icon rounded-circle
-            d-inline-flex lh-1
+            d-flex lh-1
             align-items-center justify-content-center"
         >
             <i
@@ -20,7 +21,7 @@
             ></i>
         </span>
     {% endif %}
-    <p class="state-message-title">
+    <p class="state-message-title h3 mb-0">
         {{ title }}
     </p>
     <p class="state-message-text mb-0">

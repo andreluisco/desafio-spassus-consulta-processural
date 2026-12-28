@@ -191,5 +191,60 @@
                 </div>
             </div>
         </section>
+
+        <section class="mb-4">
+            <h2 class="mb-3">
+                StateMessage
+            </h2>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <twig:StateMessage
+                        title="Buscando processos..."
+                        text="Os resultados aparecem aqui em instantes."
+                        :loading="true"
+                    />
+                </div>
+
+                <div class="col-lg-6">
+                    <twig:StateMessage
+                        title="Nenhum processo encontrado"
+                        text="Revise o número, o nome da parte ou a situação e tente novamente."
+                        icon="inbox"
+                        :button="{
+                            label: 'Limpar filtros',
+                            variant: 'secondary',
+                        }"
+                    />
+                </div>
+
+                <div class="col-lg-6">
+                    <twig:StateMessage
+                        title="Não foi possível consultar os processos"
+                        text="Verifique sua conexão e tente novamente."
+                        icon="exclamation-triangle"
+                        variant="danger"
+                        :button="{
+                            label: 'Tentar novamente',
+                            icon: 'arrow-repeat',
+                            variant: 'secondary',
+                        }"
+                    />
+                </div>
+
+                <div class="col-lg-6">
+                    <twig:StateMessage
+                        title="Você ainda não tem favoritos"
+                        text="Use a estrela nos resultados da consulta para acompanhar um processo por aqui."
+                        icon="star"
+                        variant="warning"
+                        :button="{
+                            label: 'Ir para a consulta',
+                            icon: 'search',
+                        }"
+                    />
+                </div>
+            </div>
+        </section>
     </main>
 {% endblock %}
