@@ -8,6 +8,8 @@ interface ProcessoRepository
      */
     public function search(ProcessoFilters $filters): array;
 
+    public function findByNumber(string $number): ?Processo;
+
     /**
      * Totals of the same search, zeros included:
      * ['andamento' => 5, 'aguardando' => 4, 'baixado' => 0]

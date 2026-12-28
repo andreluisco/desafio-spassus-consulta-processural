@@ -71,6 +71,10 @@ test('opens the case details', function () {
             ->toBe('offcanvas')
         ->and($details->attr('data-bs-target'))
             ->toBe('#case-details')
+        ->and($number->attr('data-case-details-url'))
+            ->toBe('/processos/0001234-56.2024.8.19.0001')
+        ->and($details->attr('data-case-details-url'))
+            ->toBe('/processos/0001234-56.2024.8.19.0001')
         ->and($details->attr('aria-label'))
             ->toBe(
                 'Ver detalhes do processo 0001234-56.2024.8.19.0001'

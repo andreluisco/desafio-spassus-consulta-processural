@@ -1,0 +1,12 @@
+<twig:LegalCase:CaseDetails
+    :number="case.number"
+    :caseClass="case.class.description"
+    :parties="case.partiesLabel"
+    :situation="case.situation.value"
+    :distributedAt="case.distributedAt"
+    :movements="case.movements | map(movement => {
+        title: movement.type.description,
+        date: movement.date,
+        description: movement.description,
+    })"
+/>

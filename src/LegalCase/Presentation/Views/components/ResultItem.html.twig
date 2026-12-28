@@ -1,3 +1,5 @@
+{% set url = path('legal_case_details', { number: number }) %}
+
 <tr {{ attributes.defaults({
     class: 'result-item align-middle'
     ~ ' d-flex flex-column d-md-table-row'
@@ -8,6 +10,7 @@
             :label="number"
             data-bs-toggle="offcanvas"
             data-bs-target="#case-details"
+            data-case-details-url="{{ url }}"
         />
     </th>
     <td class="result-item-parties">
@@ -60,6 +63,7 @@
             aria-label="Ver detalhes do processo {{ number }}"
             data-bs-toggle="offcanvas"
             data-bs-target="#case-details"
+            data-case-details-url="{{ url }}"
         />
     </td>
 </tr>

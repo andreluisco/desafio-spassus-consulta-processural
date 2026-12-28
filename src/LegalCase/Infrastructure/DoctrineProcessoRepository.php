@@ -59,6 +59,13 @@ final readonly class DoctrineProcessoRepository
             ->getResult();
     }
 
+    public function findByNumber(string $number): ?Processo
+    {
+        return $this->entityManager
+            ->getRepository(Processo::class)
+            ->findOneBy(['number' => $number]);
+    }
+
     public function countBySituation(ProcessoFilters $filters): array
     {
         $rows = $this->filteredBy($filters)

@@ -105,11 +105,36 @@
     <twig:Drawer
         id="case-details"
         title="Detalhes do processo"
+        data-controller="case-details"
+        data-action="
+            show.bs.offcanvas->case-details#open
+            hide.bs.offcanvas->case-details#cancel
+        "
     >
-        <twig:StateMessage
-            title="Buscando processo..."
-            text="Os detalhes aparecem aqui em instantes."
-            :loading="true"
-        />
+        <div data-case-details-target="content"></div>
+
+        <template data-case-details-target="loading">
+            <twig:StateMessage
+                title="Buscando processo..."
+                text="Os detalhes aparecem aqui em instantes."
+                :loading="true"
+            />
+        </template>
+
+        <template data-case-details-target="error">
+            <twig:StateMessage
+                title="Não foi possível consultar o processo"
+                text="Verifique sua conexão e tente novamente."
+                icon="exclamation-triangle"
+                variant="danger"
+                role="alert"
+                :button="{
+                    label: 'Tentar novamente',
+                    icon: 'arrow-repeat',
+                    variant: 'secondary',
+                    'data-action': 'case-details#retry',
+                }"
+            />
+        </template>
     </twig:Drawer>
 {% endblock %}
