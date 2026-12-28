@@ -1,4 +1,38 @@
 <?php
+
+use App\LegalCase\Domain\Assunto;
+use App\LegalCase\Domain\Classe;
+use App\LegalCase\Domain\Parte;
+use App\LegalCase\Domain\Polo;
+use App\LegalCase\Domain\Processo;
+use App\LegalCase\Domain\Situacao;
+use App\LegalCase\Domain\TipoMovimento;
+use App\LegalCase\Domain\TipoParte;
+
+function fakeCase(string $number): Processo
+{
+    $case = new Processo(
+        $number,
+        new Classe('Ação Civil Pública'),
+        new Assunto('Responsabilidade Civil'),
+        Situacao::EmAndamento,
+        new DateTimeImmutable('2024-01-10'),
+    );
+
+    $case->addParty(
+        new Parte('João da Silva', TipoParte::PessoaFisica, '1'),
+        Polo::Autor
+    );
+
+    $case->addMovement(
+        new TipoMovimento('Despacho'),
+        new DateTimeImmutable('2026-11-17 14:32'),
+        'Proferido despacho.'
+    );
+
+    return $case;
+}
+
 /**
  * Test for the title and the total of results
  */
@@ -39,26 +73,8 @@ test('renders one row per case', function () {
         [
             'total' => 2,
             'cases' => [
-                [
-                    'number' => '0001234-56.2024.8.19.0001',
-                    'parties' => 'João da Silva × Município de Vila Nova',
-                    'caseClass' => 'Ação Civil Pública',
-                    'situation' => 'andamento',
-                    'lastMovement' => [
-                        'title' => 'Despacho',
-                        'date' => new DateTimeImmutable('2026-11-17 14:32'),
-                    ],
-                ],
-                [
-                    'number' => '0004321-65.2023.8.19.0002',
-                    'parties' => 'Maria Fictícia × Empresa Exemplo',
-                    'caseClass' => 'Procedimento Comum',
-                    'situation' => 'baixado',
-                    'lastMovement' => [
-                        'title' => 'Baixa definitiva',
-                        'date' => new DateTimeImmutable('2026-10-02 11:20'),
-                    ],
-                ],
+                fakeCase('0001234-56.2024.8.19.0001'),
+                fakeCase('0004321-65.2023.8.19.0002'),
             ],
         ]
     )
@@ -70,6 +86,11 @@ test('renders one row per case', function () {
 
     $numbers = $table->filter('tbody .result-item th')
                      ->each(fn ($number) => $number->text());
+
+    $cells = $table->filter('.result-item')
+                   ->first()
+                   ->filter('td')
+                   ->each(fn ($cell) => $cell->text());
 
     expect($columns)
             ->toBe([
@@ -84,6 +105,14 @@ test('renders one row per case', function () {
             ->toBe([
                 '0001234-56.2024.8.19.0001',
                 '0004321-65.2023.8.19.0002',
+            ])
+        ->and($cells)
+            ->toBe([
+                'João da Silva',
+                'Ação Civil Pública',
+                'Em andamento',
+                'Despacho 17/11/2026 14:32',
+                'Detalhes',
             ]);
 });
 

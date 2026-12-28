@@ -17,6 +17,7 @@
             <twig:Select
                 label="Ordenar por"
                 name="ordenar"
+                form="search-filters"
                 :value="sort"
                 :options="{
                     movimentacao: 'Última movimentação',
@@ -54,10 +55,13 @@
         {% for case in cases %}
             <twig:LegalCase:ResultItem
                 :number="case.number"
-                :parties="case.parties"
-                :caseClass="case.caseClass"
-                :situation="case.situation"
-                :lastMovement="case.lastMovement"
+                :parties="case.partiesLabel"
+                :caseClass="case.class.description"
+                :situation="case.situation.value"
+                :lastMovement="{
+                    title: case.movements.first.type.description,
+                    date: case.movements.first.date,
+                }"
             />
         {% endfor %}
         </tbody>
