@@ -319,7 +319,7 @@
                 <twig:Button
                     label="Open details"
                     data-bs-toggle="offcanvas"
-                    data-bs-target="#preview-details"
+                    data-bs-target="#case-details"
                 />
 
                 <twig:Button
@@ -331,7 +331,7 @@
             </div>
 
             <twig:Drawer
-                id="preview-details"
+                id="case-details"
                 title="Detalhes do processo"
             >
                 <twig:LegalCase:CaseDetails
@@ -369,6 +369,27 @@
                     Menu links go here.
                 </p>
             </twig:Drawer>
+        </section>
+
+        <section class="mb-4">
+            <h2 class="mb-3">
+                ResultItem
+            </h2>
+
+            <table class="table mb-0">
+                <tbody>
+                <twig:LegalCase:ResultItem
+                    number="0001234-56.2024.8.19.0001"
+                    parties="João da Silva × Município de Vila Nova"
+                    caseClass="Ação Civil Pública"
+                    situation="andamento"
+                    :lastMovement="{
+                            title: 'Despacho',
+                            date: date('2026-11-17 14:32'),
+                        }"
+                />
+                </tbody>
+            </table>
         </section>
     </main>
 {% endblock %}
