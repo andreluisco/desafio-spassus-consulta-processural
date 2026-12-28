@@ -1,0 +1,17 @@
+<li {{ attributes.defaults({
+    class: 'timeline-item'
+    ~ (current ? ' timeline-item-current' : '')
+}) }}>
+    <p class="timeline-item-title mb-0">
+        {{ title }}
+    </p>
+    <time
+        class="timeline-item-date"
+        datetime="{{ date.format('Y-m-d H:i') }}"
+    >
+        {{ date.format('d/m/Y H:i') }}
+    </time>
+    <p class="timeline-item-description mb-0">
+        {{ description }}
+    </p>
+</li>
