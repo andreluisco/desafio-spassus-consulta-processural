@@ -74,6 +74,8 @@ test('renders search and clear buttons', function () {
             ->toBe('Buscar')
         ->and($search->attr('type'))
             ->toBe('submit')
+        ->and($search->closest('form')->attr('data-action'))
+            ->toBe('search#submit')
         ->and($clear->text())
             ->toBe('Limpar filtros')
         ->and($clear->attr('type'))

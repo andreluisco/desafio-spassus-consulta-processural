@@ -150,6 +150,10 @@ test('renders sort select', function (
                 'Processo',
                 'Partes',
             ])
+        ->and($select->attr('form'))
+            ->toBe('search-filters')
+        ->and($select->attr('data-action'))
+            ->toBe('search#sort')
         ->and($select->filter('option[selected]')->text())
             ->toBe($selected);
 })->with([

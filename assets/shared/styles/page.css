@@ -6,6 +6,16 @@
     padding-bottom: 32px;
 }
 
+/* Nothing is loading: no empty space */
+.page > div:empty {
+    display: none;
+}
+
+/* Receives the focus after a search, but it's not a control */
+.page > [tabindex="-1"]:focus {
+    outline: none;
+}
+
 .page-subtitle {
     margin-top: 6px;
     color: var(--text-secondary);

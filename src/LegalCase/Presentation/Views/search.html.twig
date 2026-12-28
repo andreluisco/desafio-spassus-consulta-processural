@@ -19,7 +19,11 @@
         ]"
     />
 
-    <main class="page container d-flex flex-column">
+    <main
+        class="page container d-flex flex-column"
+        data-controller="search"
+        data-action="popstate@window->search#navigate"
+    >
         <header>
             <h1 class="mb-0">
                 Consulta de processos
@@ -36,7 +40,10 @@
             :situation="filters.situation.value ?? ''"
         />
 
-        <section aria-label="Indicadores">
+        <section
+            aria-label="Indicadores"
+            data-search-target="indicators"
+        >
             <div class="indicators row">
                 <div class="col-6 col-lg-3">
                     <twig:IndicatorCard
@@ -75,24 +82,61 @@
             </div>
         </section>
 
-        {% if cases %}
-            <twig:LegalCase:ResultList
-                :total="cases | length"
-                :cases="cases"
-                :sort="filters.sort.value"
-            />
-        {% else %}
+        <div data-search-target="state"></div>
+
+        <div
+            data-search-target="results"
+            tabindex="-1"
+        >
+            {% if cases %}
+                <twig:LegalCase:ResultList
+                    :total="cases | length"
+                    :cases="cases"
+                    :sort="filters.sort.value"
+                />
+            {% else %}
+                <twig:StateMessage
+                    title="Nenhum processo encontrado"
+                    text="Revise o número, o nome da parte ou a situação e tente novamente."
+                    icon="inbox"
+                    :button="{
+                        label: 'Limpar filtros',
+                        variant: 'secondary',
+                        'data-action': 'search#clear',
+                    }"
+                />
+            {% endif %}
+        </div>
+
+        <p
+            class="visually-hidden"
+            role="status"
+            data-search-target="status"
+        ></p>
+
+        <template data-search-target="loading">
             <twig:StateMessage
-                title="Nenhum processo encontrado"
-                text="Revise o número, o nome da parte ou a situação e tente novamente."
-                icon="inbox"
+                title="Buscando processos..."
+                text="Os resultados aparecem aqui em instantes."
+                :loading="true"
+            />
+        </template>
+
+        <template data-search-target="error">
+            <twig:StateMessage
+                title="Não foi possível consultar os processos"
+                text="Verifique sua conexão e tente novamente."
+                icon="exclamation-triangle"
+                variant="danger"
+                role="alert"
                 :button="{
-                    label: 'Limpar filtros',
+                    label: 'Tentar novamente',
+                    icon: 'arrow-repeat',
                     variant: 'secondary',
-                    'data-action': 'search#clear',
+                    'data-action': 'search#retry',
                 }"
             />
-        {% endif %}
+        </template>
     </main>
 
     <footer class="page-footer d-none d-md-block">
