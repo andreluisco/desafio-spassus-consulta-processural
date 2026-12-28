@@ -1,0 +1,71 @@
+<form {{ attributes.defaults({
+    class: 'search-filters accordion',
+    method: 'get',
+    role: 'search'
+}) }}>
+    <h2 class="accordion-header d-md-none">
+        <button
+            type="button"
+            class="accordion-button collapsed"
+            data-bs-toggle="collapse"
+            data-bs-target="#search-filters-fields"
+            aria-controls="search-filters-fields"
+            aria-expanded="false"
+        >
+            <i
+                class="bi bi-funnel"
+                aria-hidden="true"
+            ></i>
+            Filtros de consulta
+        </button>
+    </h2>
+
+    <div
+        id="search-filters-fields"
+        class="collapse d-md-block"
+    >
+        <div class="search-filters-fields">
+            <twig:InputText
+                label="Número do processo"
+                name="numero"
+                icon="search"
+                placeholder="Ex.: 0001234-56.2024.8.19.0001"
+                :value="number"
+            />
+
+            <twig:InputText
+                label="Parte"
+                name="parte"
+                icon="person"
+                placeholder="Nome da parte"
+                :value="party"
+            />
+
+            <twig:Select
+                label="Situação"
+                name="situacao"
+                :value="situation"
+                :options="{
+                    '': 'Todas',
+                    andamento: 'Em andamento',
+                    aguardando: 'Aguardando ato',
+                    baixado: 'Baixado',
+                }"
+            />
+
+            <div class="search-filters-actions d-flex">
+                <twig:Button
+                    label="Buscar"
+                    icon="search"
+                    type="submit"
+                />
+
+                <twig:Button
+                    label="Limpar filtros"
+                    variant="link"
+                    data-action="search#clear"
+                />
+            </div>
+        </div>
+    </div>
+</form>
