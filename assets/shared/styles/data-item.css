@@ -1,0 +1,23 @@
+/* Item */
+.data-item {
+    gap: 10px;
+}
+
+/* Icon and label */
+.data-item-label {
+    flex: 0 0 124px;
+    gap: 10px;
+    color: var(--text-secondary);
+    font: var(--small-semibold);
+
+    .bi {
+        font-size: 18px;
+        line-height: 1;
+    }
+}
+
+/* Value */
+.data-item-value {
+    color: var(--text-primary);
+    font: var(--small-regular);
+}

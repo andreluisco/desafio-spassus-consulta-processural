@@ -1,0 +1,10 @@
+/* Data */
+.case-details-data {
+    gap: 14px;
+}
+
+/* Line between the data and the movements */
+.case-details-divider {
+    border-color: var(--border-default);
+    opacity: 1;
+}
