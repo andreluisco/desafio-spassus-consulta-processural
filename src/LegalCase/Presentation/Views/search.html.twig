@@ -302,5 +302,25 @@
                 </p>
             </twig:Drawer>
         </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                SituationBadge
+            </h2>
+
+            <div class="d-flex flex-wrap gap-3">
+                <twig:LegalCase:SituationBadge
+                    situation="andamento"
+                />
+
+                <twig:LegalCase:SituationBadge
+                    situation="aguardando"
+                />
+
+                <twig:LegalCase:SituationBadge
+                    situation="baixado"
+                />
+            </div>
+        </section>
     </main>
 {% endblock %}
