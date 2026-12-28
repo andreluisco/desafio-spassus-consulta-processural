@@ -1,0 +1,14 @@
+<div {{ attributes.defaults({
+    class: 'data-item d-flex'
+}) }}>
+    <dt class="data-item-label d-flex">
+        <i
+            class="bi bi-{{ icon }}"
+            aria-hidden="true"
+        ></i>
+        {{ label }}
+    </dt>
+    <dd class="data-item-value mb-0">
+        {% block content %}{% endblock %}
+    </dd>
+</div>

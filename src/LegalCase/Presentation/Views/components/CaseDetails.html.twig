@@ -1,0 +1,56 @@
+<div {{ attributes.defaults({
+    class: 'case-details d-flex flex-column gap-4'
+}) }}>
+    <h3 class="case-details-number mb-0">
+        {{ number }}
+    </h3>
+
+    <dl class="case-details-data d-flex flex-column mb-0">
+        <twig:DataItem
+            icon="file-earmark-text"
+            label="Classe"
+        >
+            {{ caseClass }}
+        </twig:DataItem>
+
+        <twig:DataItem
+            icon="people"
+            label="Partes"
+        >
+            {{ parties }}
+        </twig:DataItem>
+
+        <twig:DataItem
+            icon="clock"
+            label="Situação"
+        >
+            <twig:LegalCase:SituationBadge
+                :situation="situation"
+            />
+        </twig:DataItem>
+
+        <twig:DataItem
+            icon="calendar3"
+            label="Distribuição"
+        >
+            {{ distributedAt.format('d/m/Y') }}
+        </twig:DataItem>
+    </dl>
+
+    <hr class="case-details-divider m-0">
+
+    <h3 class="mb-0">
+        Movimentações
+    </h3>
+
+    <ol class="list-unstyled mb-0">
+        {% for movement in movements %}
+            <twig:TimelineItem
+                :title="movement.title"
+                :date="movement.date"
+                :description="movement.description"
+                :current="loop.first"
+            />
+        {% endfor %}
+    </ol>
+</div>
