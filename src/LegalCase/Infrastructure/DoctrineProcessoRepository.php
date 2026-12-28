@@ -36,14 +36,9 @@ final readonly class DoctrineProcessoRepository
 
     public function search(ProcessoFilters $filters): array
     {
-        // Loads everything the list shows in a single query
-        $query = $this->filteredBy($filters)
-            ->select('c', 'class', 'cp', 'party', 'm', 'type')
-            ->join('c.class', 'class')
-            ->leftJoin('c.parties', 'cp')
-            ->leftJoin('cp.party', 'party')
-            ->leftJoin('c.movements', 'm')
-            ->leftJoin('m.type', 'type');
+        $query = $this->withListData(
+            $this->filteredBy($filters)
+        );
 
         match ($filters->sort) {
             ProcessoSort::LastMovement => $query
@@ -66,6 +61,18 @@ final readonly class DoctrineProcessoRepository
             ->findOneBy(['number' => $number]);
     }
 
+    public function findByNumbers(array $numbers): array
+    {
+        $query = $this->filteredBy(new ProcessoFilters())
+            ->where('c.number IN (:numbers)')
+            ->setParameter('numbers', $numbers)
+            ->orderBy('c.lastMovementAt', 'DESC');
+
+        return $this->withListData($query)
+            ->getQuery()
+            ->getResult();
+    }
+
     public function countBySituation(ProcessoFilters $filters): array
     {
         $rows = $this->filteredBy($filters)
@@ -85,6 +92,20 @@ final readonly class DoctrineProcessoRepository
         }
 
         return $totals;
+    }
+
+    /**
+     * Loads everything the list shows in a single query
+     */
+    private function withListData(QueryBuilder $query): QueryBuilder
+    {
+        return $query
+            ->select('c', 'class', 'cp', 'party', 'm', 'type')
+            ->join('c.class', 'class')
+            ->leftJoin('c.parties', 'cp')
+            ->leftJoin('cp.party', 'party')
+            ->leftJoin('c.movements', 'm')
+            ->leftJoin('m.type', 'type');
     }
 
     private function filteredBy(ProcessoFilters $filters): QueryBuilder

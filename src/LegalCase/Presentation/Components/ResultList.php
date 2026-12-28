@@ -12,5 +12,7 @@ final class ResultList
     /** @var Processo[] */
     public array $cases;
 
+    public string $title = 'Resultados';
     public string $sort = 'movimentacao';
+    public bool $sortable = true;
 }

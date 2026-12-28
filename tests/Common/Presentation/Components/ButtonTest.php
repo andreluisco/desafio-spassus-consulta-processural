@@ -285,3 +285,25 @@ test('renders disabled button', function (string $variant) {
 })->with(
     ['primary', 'secondary', 'link']
 );
+
+/**
+ * Test for a button with an address: it's a link
+ */
+test('renders link when it has an address', function () {
+    $link = $this->renderTwigComponent(
+        'Button',
+        [
+            'label' => 'Ir para a consulta',
+            'href' => '/',
+        ]
+    )
+    ->crawler()
+    ->filter('a.btn.btn-primary');
+
+    expect($link->text())
+            ->toBe('Ir para a consulta')
+        ->and($link->attr('href'))
+            ->toBe('/')
+        ->and($link->attr('type'))
+            ->toBeNull();
+});

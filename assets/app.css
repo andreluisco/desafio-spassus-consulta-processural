@@ -28,3 +28,5 @@
 @import './modules/legal-case/styles/result-item.css';
 @import './modules/legal-case/styles/result-list.css';
 @import './modules/legal-case/styles/search-filters.css';
+@import './modules/legal-case/styles/favorite-button.css';
+@import './modules/legal-case/styles/favorites.css';

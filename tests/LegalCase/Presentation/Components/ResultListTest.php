@@ -112,7 +112,7 @@ test('renders one row per case', function () {
                 'Ação Civil Pública',
                 'Em andamento',
                 'Despacho 17/11/2026 14:32',
-                'Detalhes',
+                'Detalhes Favoritar processo 0001234-56.2024.8.19.0001',
             ]);
 });
 
@@ -160,3 +160,25 @@ test('renders sort select', function (
     [[], 'Última movimentação'],
     [['sort' => 'partes'], 'Partes'],
 ]);
+
+/**
+ * Test for another context: the favorites page has its own
+ * title and no sort
+ */
+test('renders another title, without sort', function () {
+    $list = $this->renderTwigComponent(
+        'LegalCase:ResultList',
+        [
+            'total' => 0,
+            'cases' => [],
+            'title' => 'Favoritos',
+            'sortable' => false,
+        ]
+    )
+    ->crawler();
+
+    expect($list->filter('h2')->text())
+            ->toBe('Favoritos')
+        ->and($list->filter('select')->count())
+            ->toBe(0);
+});

@@ -56,14 +56,20 @@
         </div>
     </td>
     <td class="result-item-actions">
-        <twig:Button
-            label="Detalhes"
-            icon="eye"
-            variant="secondary"
-            aria-label="Ver detalhes do processo {{ number }}"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#case-details"
-            data-case-details-url="{{ url }}"
-        />
+        <div class="d-flex align-items-center gap-1">
+            <twig:Button
+                label="Detalhes"
+                icon="eye"
+                variant="secondary"
+                aria-label="Ver detalhes do processo {{ number }}"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#case-details"
+                data-case-details-url="{{ url }}"
+            />
+
+            <twig:LegalCase:FavoriteButton
+                :number="number"
+            />
+        </div>
     </td>
 </tr>

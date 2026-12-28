@@ -1,0 +1,14 @@
+<twig:Button
+    label="Favoritar processo {{ number }}"
+    icon="star"
+    class="favorite-button"
+    aria-pressed="false"
+    data-controller="favorite"
+    data-favorite-number-value="{{ number }}"
+    data-action="
+        favorite#toggle
+        favorite:change@window->favorite#refresh
+        pageshow@window->favorite#refresh
+    "
+    :iconOnly="true"
+/>

@@ -6,27 +6,29 @@
 >
     <div class="result-list-header d-flex align-items-center">
         <h2 id="result-list-title" class="h3 mb-0">
-            Resultados
+            {{ title }}
         </h2>
         <p class="result-list-total mb-0">
             {{ total }}
             {{ total == 1 ? 'processo' : 'processos' }}
         </p>
 
-        <div class="result-list-sort ms-auto">
-            <twig:Select
-                label="Ordenar por"
-                name="ordenar"
-                form="search-filters"
-                data-action="search#sort"
-                :value="sort"
-                :options="{
-                    movimentacao: 'Última movimentação',
-                    processo: 'Processo',
-                    partes: 'Partes',
-                }"
-            />
-        </div>
+        {% if sortable %}
+            <div class="result-list-sort ms-auto">
+                <twig:Select
+                    label="Ordenar por"
+                    name="ordenar"
+                    form="search-filters"
+                    data-action="search#sort"
+                    :value="sort"
+                    :options="{
+                        movimentacao: 'Última movimentação',
+                        processo: 'Processo',
+                        partes: 'Partes',
+                    }"
+                />
+            </div>
+        {% endif %}
     </div>
 
     <table class="result-list-table table mb-0">

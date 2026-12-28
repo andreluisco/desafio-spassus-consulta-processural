@@ -1,0 +1,11 @@
+/* Star: filled when the case is a favorite */
+.btn.favorite-button[aria-pressed='true'] {
+    &,
+    &:not(:disabled):hover {
+        color: var(--icon-favorito);
+    }
+
+    .bi::before {
+        content: '\f586';
+    }
+}

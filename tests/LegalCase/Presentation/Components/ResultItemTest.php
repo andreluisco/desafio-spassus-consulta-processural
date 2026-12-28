@@ -34,7 +34,7 @@ test('renders result item', function () {
                 'Ação Civil Pública',
                 'Em andamento',
                 'Despacho 17/11/2026 14:32',
-                'Detalhes',
+                'Detalhes Favoritar processo 0001234-56.2024.8.19.0001',
             ]);
 });
 

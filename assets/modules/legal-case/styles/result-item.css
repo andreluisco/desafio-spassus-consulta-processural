@@ -12,6 +12,11 @@
     }
 }
 
+/* Removed from the favorites. Bootstrap's d-flex would show it */
+.result-item[hidden] {
+    display: none !important;
+}
+
 /* Case number */
 .result-item-number .btn {
     min-height: 0;
@@ -42,7 +47,7 @@
 /* Tablet: only the icon in the "Detalhes" button */
 @media (min-width: 768px) and (max-width: 991.98px) {
     .result-item-actions {
-        .btn {
+        .btn-secondary {
             padding: 11px; /* 12px in Figma, minus the 1px border */
         }
 
@@ -55,6 +60,7 @@
 /* Mobile: card */
 @media (max-width: 767.98px) {
     .result-item {
+        position: relative;
         gap: 12px;
         padding: 16px;
         border-width: 1px;
@@ -75,13 +81,26 @@
         }
     }
 
-    .result-item-number .btn {
-        font: var(--body-medium);
+    .result-item-number {
+        display: flex;
+        align-items: center;
+        min-height: 36px;
+
+        .btn {
+            font: var(--body-medium);
+        }
     }
 
     .result-item-actions {
-        .btn {
+        .btn-secondary {
             width: 100%;
+        }
+
+        /* Star: at the top, beside the number */
+        .favorite-button {
+            position: absolute;
+            top: 16px;
+            right: 16px;
         }
 
         /* "Ver detalhes" */
