@@ -1,0 +1,65 @@
+/* Mobile: 16px on each side */
+.page {
+    --bs-gutter-x: 32px;
+    gap: 20px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+.page-subtitle {
+    margin-top: 6px;
+    color: var(--text-secondary);
+}
+
+.page-footer {
+    border-top: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font: var(--caption);
+}
+
+.page-footer-content {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* Space between the indicator cards */
+.indicators {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+}
+
+/* Tablet: 24px on each side, already in the container width */
+@media (min-width: 768px) {
+    .page {
+        gap: 24px;
+        padding-top: 32px;
+        padding-bottom: 48px;
+    }
+
+    .page,
+    .page-footer-content {
+        --bs-gutter-x: 0;
+    }
+
+    .indicators {
+        --bs-gutter-x: 16px;
+        --bs-gutter-y: 16px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    .page {
+        padding-top: 40px;
+        padding-bottom: 64px;
+    }
+
+    .page,
+    .page-footer-content {
+        --bs-gutter-x: 24px;
+    }
+
+    .indicators {
+        --bs-gutter-x: 24px;
+    }
+}

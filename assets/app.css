@@ -7,6 +7,9 @@
 /* TYPOGRAPHY */
 @import './core/styles/typography.css';
 
+/* PAGE LAYOUT */
+@import './shared/styles/page.css';
+
 /* SHARED COMPONENTS */
 @import './shared/styles/button.css';
 @import './shared/styles/input-text.css';
