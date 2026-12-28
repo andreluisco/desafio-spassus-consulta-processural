@@ -373,23 +373,44 @@
 
         <section class="mb-4">
             <h2 class="mb-3">
-                ResultItem
+                ResultList
             </h2>
 
-            <table class="table mb-0">
-                <tbody>
-                <twig:LegalCase:ResultItem
-                    number="0001234-56.2024.8.19.0001"
-                    parties="João da Silva × Município de Vila Nova"
-                    caseClass="Ação Civil Pública"
-                    situation="andamento"
-                    :lastMovement="{
+            <twig:LegalCase:ResultList
+                :total="3"
+                :cases="[
+                    {
+                        number: '0001234-56.2024.8.19.0001',
+                        parties: 'João da Silva × Município de Vila Nova',
+                        caseClass: 'Ação Civil Pública',
+                        situation: 'andamento',
+                        lastMovement: {
                             title: 'Despacho',
                             date: date('2026-11-17 14:32'),
-                        }"
-                />
-                </tbody>
-            </table>
+                        },
+                    },
+                    {
+                        number: '0004321-65.2023.8.19.0002',
+                        parties: 'Maria Fictícia × Empresa Exemplo',
+                        caseClass: 'Procedimento Comum',
+                        situation: 'aguardando',
+                        lastMovement: {
+                            title: 'Conclusão ao juiz',
+                            date: date('2026-11-14 09:15'),
+                        },
+                    },
+                    {
+                        number: '0007890-12.2022.8.19.0003',
+                        parties: 'Cooperativa Modelo × Construtora Horizonte Imaginário',
+                        caseClass: 'Execução de Título Extrajudicial',
+                        situation: 'baixado',
+                        lastMovement: {
+                            title: 'Baixa definitiva',
+                            date: date('2026-10-02 11:20'),
+                        },
+                    },
+                ]"
+            />
         </section>
     </main>
 {% endblock %}
