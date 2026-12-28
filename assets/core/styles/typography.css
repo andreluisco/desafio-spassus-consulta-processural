@@ -1,7 +1,7 @@
 /*
  * Headings
  */
-h1, h2, h3 {
+h1, h2, h3, .h3 {
     font-family: var(--font-heading), sans-serif;
     font-weight: 600;
 }
@@ -18,7 +18,7 @@ h2 {
     letter-spacing: -0.25px;
 }
 
-h3 {
+h3, .h3 {
     font-size: 1.125rem;
     line-height: 1.5rem;
 }

@@ -1,0 +1,34 @@
+<div {{ attributes.defaults({
+    class: 'state-message px-4 py-5 text-center'
+    ~ ' d-flex flex-column align-items-center'
+    ~ ' state-message-' ~ variant,
+    role: loading ? 'status' : false
+}) }}>
+    {% if loading %}
+        <span
+            class="state-message-spinner spinner-border m-2"
+            aria-hidden="true"
+        ></span>
+    {% elseif icon %}
+        <span
+            class="state-message-icon rounded-circle
+            d-flex lh-1
+            align-items-center justify-content-center"
+        >
+            <i
+                class="bi bi-{{ icon }}"
+                aria-hidden="true"
+            ></i>
+        </span>
+    {% endif %}
+    <p class="state-message-title h3 mb-0">
+        {{ title }}
+    </p>
+    <p class="state-message-text mb-0">
+        {{ text }}
+    </p>
+
+    {% if button %}
+        {{ component('Button', button) }}
+    {% endif %}
+</div>

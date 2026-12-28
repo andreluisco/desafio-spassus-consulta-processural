@@ -1,0 +1,57 @@
+/* Message */
+.state-message {
+    gap: 12px;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+}
+
+/* Icon */
+.state-message-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+}
+
+/* Spinner */
+.state-message-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-default);
+    border-top-color: var(--bg-primary);
+}
+
+/* Title */
+.state-message-title {
+    color: var(--text-primary);
+}
+
+/* Text */
+.state-message-text {
+    color: var(--text-secondary);
+    font: var(--small-regular);
+}
+
+/* Variants */
+.state-message-neutral .state-message-icon {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+}
+
+.state-message-warning .state-message-icon {
+    background-color: var(--status-aguardando-bg);
+    color: var(--icon-favorito);
+}
+
+.state-message-danger {
+    background-color: var(--status-erro-bg);
+
+    .state-message-icon {
+        background-color: var(--bg-surface);
+    }
+
+    .state-message-icon,
+    .state-message-title,
+    .state-message-text {
+        color: var(--status-erro-text);
+    }
+}
