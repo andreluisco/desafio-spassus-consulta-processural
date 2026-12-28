@@ -1,0 +1,28 @@
+<div
+    id="{{ id }}"
+    tabindex="-1"
+    aria-labelledby="{{ id }}-title"
+    {{ attributes.defaults({
+        class: 'offcanvas offcanvas-' ~ placement
+    }) }}
+>
+    <div class="offcanvas-header">
+        <h2
+            id="{{ id }}-title"
+            class="offcanvas-title h3"
+        >
+            {{ title }}
+        </h2>
+
+        <twig:Button
+            label="Fechar"
+            icon="x-lg"
+            data-bs-dismiss="offcanvas"
+            :iconOnly="true"
+        />
+    </div>
+
+    <div class="offcanvas-body">
+        {% block content %}{% endblock %}
+    </div>
+</div>
