@@ -18,3 +18,7 @@
 @import './shared/styles/navbar.css';
 @import './shared/styles/badge.css';
 @import './shared/styles/timeline-item.css';
+@import './shared/styles/data-item.css';
+
+/* LEGAL CASE */
+@import './modules/legal-case/styles/case-details.css';

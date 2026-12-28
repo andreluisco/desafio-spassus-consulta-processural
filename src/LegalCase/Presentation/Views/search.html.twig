@@ -265,46 +265,6 @@
 
         <section class="bg-white rounded-4 p-4 mb-4">
             <h2 class="mb-3">
-                Drawer
-            </h2>
-
-            <div class="d-flex flex-wrap gap-3">
-                <twig:Button
-                    label="Open details"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#preview-details"
-                />
-
-                <twig:Button
-                    label="Open menu"
-                    variant="secondary"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#preview-menu"
-                />
-            </div>
-
-            <twig:Drawer
-                id="preview-details"
-                title="Detalhes do processo"
-            >
-                <p>
-                    Case details go here.
-                </p>
-            </twig:Drawer>
-
-            <twig:Drawer
-                id="preview-menu"
-                title="Menu"
-                placement="start"
-            >
-                <p>
-                    Menu links go here.
-                </p>
-            </twig:Drawer>
-        </section>
-
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
                 SituationBadge
             </h2>
 
@@ -348,6 +308,67 @@
                     :date="date('2026-11-10 10:05')"
                 />
             </ol>
+        </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                Drawer
+            </h2>
+
+            <div class="d-flex flex-wrap gap-3">
+                <twig:Button
+                    label="Open details"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#preview-details"
+                />
+
+                <twig:Button
+                    label="Open menu"
+                    variant="secondary"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#preview-menu"
+                />
+            </div>
+
+            <twig:Drawer
+                id="preview-details"
+                title="Detalhes do processo"
+            >
+                <twig:LegalCase:CaseDetails
+                    number="0001234-56.2024.8.19.0001"
+                    caseClass="Ação Civil Pública"
+                    parties="João da Silva × Município de Vila Nova"
+                    situation="andamento"
+                    :distributedAt="date('2024-01-10')"
+                    :movements="[
+                        {
+                            title: 'Despacho',
+                            date: date('2026-11-17 14:32'),
+                            description: 'Proferido despacho.',
+                        },
+                        {
+                            title: 'Conclusão ao juiz',
+                            date: date('2026-11-14 09:15'),
+                            description: 'Conclusos para decisão.',
+                        },
+                        {
+                            title: 'Distribuição',
+                            date: date('2024-01-10 10:05'),
+                            description: 'Processo distribuído por sorteio.',
+                        },
+                    ]"
+                />
+            </twig:Drawer>
+
+            <twig:Drawer
+                id="preview-menu"
+                title="Menu"
+                placement="start"
+            >
+                <p>
+                    Menu links go here.
+                </p>
+            </twig:Drawer>
         </section>
     </main>
 {% endblock %}
