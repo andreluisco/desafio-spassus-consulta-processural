@@ -1,5 +1,6 @@
 <tr {{ attributes.defaults({
-    class: 'result-item'
+    class: 'result-item align-middle'
+    ~ ' d-flex flex-column d-md-table-row'
 }) }}>
     <th scope="row" class="result-item-number">
         <twig:Button
@@ -10,26 +11,46 @@
         />
     </th>
     <td class="result-item-parties">
-        {{ parties }}
+        <div class="d-flex gap-2">
+            <i
+                class="bi bi-people d-md-none"
+                aria-hidden="true"
+            ></i>
+            {{ parties }}
+        </div>
     </td>
-    <td class="result-item-class">
-        {{ caseClass }}
+    <td class="result-item-class d-md-none d-lg-table-cell">
+        <div class="d-flex gap-2">
+            <i
+                class="bi bi-file-earmark-text d-md-none"
+                aria-hidden="true"
+            ></i>
+            {{ caseClass }}
+        </div>
     </td>
     <td class="result-item-situation">
         <twig:LegalCase:SituationBadge
             :situation="situation"
         />
     </td>
-    <td class="result-item-movement">
-        <p class="result-item-movement-title mb-0">
-            {{ lastMovement.title }}
-        </p>
-        <time
-            class="result-item-movement-date"
-            datetime="{{ lastMovement.date.format('Y-m-d H:i') }}"
-        >
-            {{ lastMovement.date.format('d/m/Y H:i') }}
-        </time>
+    <td class="result-item-movement d-md-none d-lg-table-cell">
+        <div class="d-flex gap-2">
+            <i
+                class="bi bi-calendar3 d-md-none"
+                aria-hidden="true"
+            ></i>
+            <div>
+                <p class="result-item-movement-title mb-0">
+                    {{ lastMovement.title }}
+                </p>
+                <time
+                    class="result-item-movement-date d-block"
+                    datetime="{{ lastMovement.date.format('Y-m-d H:i') }}"
+                >
+                    {{ lastMovement.date.format('d/m/Y H:i') }}
+                </time>
+            </div>
+        </div>
     </td>
     <td class="result-item-actions">
         <twig:Button

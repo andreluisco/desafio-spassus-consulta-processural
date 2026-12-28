@@ -1,0 +1,97 @@
+/* Row */
+.result-item {
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-color: var(--text-primary);
+
+    border-color: var(--border-default);
+
+    > th,
+    > td {
+        padding: 16px;
+        font: var(--small-regular);
+    }
+}
+
+/* Case number */
+.result-item-number .btn {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+}
+
+/* Last movement */
+.result-item-movement-title {
+    font: var(--small-semibold);
+}
+
+.result-item-movement-date {
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font: var(--caption);
+    white-space: nowrap;
+}
+
+/* Desktop and tablet: table row */
+@media (min-width: 768px) {
+    .result-item:hover {
+        --bs-table-bg: var(--bg-subtle);
+    }
+}
+
+/* Tablet: only the icon in the "Detalhes" button */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .result-item-actions {
+        .btn {
+            padding: 11px; /* 12px in Figma, minus the 1px border */
+        }
+
+        .btn-label {
+            display: none;
+        }
+    }
+}
+
+/* Mobile: card */
+@media (max-width: 767.98px) {
+    .result-item {
+        gap: 12px;
+        padding: 16px;
+        border-width: 1px;
+        border-radius: var(--radius-lg);
+        background-color: var(--bg-surface);
+        box-shadow: var(--shadow-card);
+
+        > th,
+        > td {
+            padding: 0;
+            border: 0;
+        }
+
+        td .d-flex > .bi {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1;
+        }
+    }
+
+    .result-item-number .btn {
+        font: var(--body-medium);
+    }
+
+    .result-item-actions {
+        .btn {
+            width: 100%;
+        }
+
+        /* "Ver detalhes" */
+        .btn-label {
+            text-transform: lowercase;
+
+            &::before {
+                text-transform: none;
+                content: 'Ver ';
+            }
+        }
+    }
+}
