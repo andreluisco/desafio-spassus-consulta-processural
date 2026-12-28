@@ -1,0 +1,57 @@
+/* Panel */
+.offcanvas {
+    --bs-offcanvas-border-width: 0px;
+
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-overlay);
+}
+
+/* Left side: menu */
+.offcanvas.offcanvas-start {
+    width: 300px;
+}
+
+/* Right side: details, full screen on mobile */
+.offcanvas.offcanvas-end {
+    width: 100%;
+
+    @media (min-width: 768px) {
+        width: 480px;
+    }
+}
+
+/* Header */
+.offcanvas-header {
+    padding: 16px 16px 16px 24px;
+    border-bottom: 1px solid var(--border-default);
+
+    .btn.btn-icon {
+        color: var(--text-primary);
+    }
+}
+
+/* Mobile details: back arrow on the left, in place of the X */
+@media (max-width: 767.98px) {
+    .offcanvas-end .offcanvas-header {
+        padding-left: 12px;
+
+        .btn-icon {
+            order: -1;
+        }
+
+        .bi-x-lg::before {
+            content: '\f12f';
+        }
+    }
+}
+
+/* Content */
+.offcanvas-body {
+    padding: 24px 24px 32px;
+}
+
+/* Page behind the drawer */
+.offcanvas-backdrop {
+    background-color: var(--bg-navbar);
+}

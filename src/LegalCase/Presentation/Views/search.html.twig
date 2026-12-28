@@ -246,5 +246,45 @@
                 </div>
             </div>
         </section>
+
+        <section class="bg-white rounded-4 p-4 mb-4">
+            <h2 class="mb-3">
+                Drawer
+            </h2>
+
+            <div class="d-flex flex-wrap gap-3">
+                <twig:Button
+                    label="Open details"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#preview-details"
+                />
+
+                <twig:Button
+                    label="Open menu"
+                    variant="secondary"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#preview-menu"
+                />
+            </div>
+
+            <twig:Drawer
+                id="preview-details"
+                title="Detalhes do processo"
+            >
+                <p>
+                    Case details go here.
+                </p>
+            </twig:Drawer>
+
+            <twig:Drawer
+                id="preview-menu"
+                title="Menu"
+                placement="start"
+            >
+                <p>
+                    Menu links go here.
+                </p>
+            </twig:Drawer>
+        </section>
     </main>
 {% endblock %}

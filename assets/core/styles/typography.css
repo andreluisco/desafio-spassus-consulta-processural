@@ -21,6 +21,7 @@ h2 {
 h3, .h3 {
     font-size: 1.125rem;
     line-height: 1.5rem;
+    letter-spacing: normal;
 }
 
 /* Mobile */
