@@ -11,7 +11,9 @@
             id="{{ id }}-title"
             class="offcanvas-title h3 flex-grow-1"
         >
-            {{ title }}
+            {% block title %}
+                {{ title }}
+            {% endblock %}
         </h2>
 
         <twig:Button

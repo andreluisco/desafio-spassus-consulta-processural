@@ -46,7 +46,7 @@ test('renders navbar links', function () {
         fn ($link) => [
             $link->text(),
             $link->attr('href'),
-            $link->attr('class'),
+            $link->matches('.active'),
             $link->attr('aria-current'),
             $link->filter('i')->attr('class'),
         ]
@@ -57,16 +57,50 @@ test('renders navbar links', function () {
             [
                 'Processos',
                 '/',
-                'nav-link active',
+                true,
                 'page',
                 'bi bi-folder2',
             ],
             [
                 'Favoritos',
                 '/favoritos',
-                'nav-link',
+                false,
                 null,
                 'bi bi-star',
             ],
         ]);
+});
+
+/**
+ * Test for small screens: a button opens the menu with the links
+ */
+test('renders navbar menu', function () {
+    $navbar = $this->renderTwigComponent(
+        'Navbar',
+        [
+            'links' => [
+                [
+                    'label' => 'Processos',
+                    'icon' => 'folder2',
+                    'href' => '/',
+                ],
+            ],
+        ]
+    )
+    ->crawler()
+    ->filter('.navbar');
+
+    $button = $navbar->filter('[data-bs-toggle="offcanvas"]');
+    $menu = $navbar->filter('.offcanvas-start');
+
+    expect($button->text())
+            ->toBe('Abrir menu')
+        ->and($button->attr('class'))
+            ->toContain('d-lg-none')
+        ->and($button->attr('data-bs-target'))
+            ->toBe('#' . $menu->attr('id'))
+        ->and($menu->filter('.offcanvas-title .logo')->count())
+            ->toBe(1)
+        ->and($menu->filter('.navbar-nav a')->text())
+            ->toBe('Processos');
 });
