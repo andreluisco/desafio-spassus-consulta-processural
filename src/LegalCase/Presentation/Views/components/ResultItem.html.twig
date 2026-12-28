@@ -1,0 +1,44 @@
+<tr {{ attributes.defaults({
+    class: 'result-item'
+}) }}>
+    <th scope="row" class="result-item-number">
+        <twig:Button
+            variant="link"
+            :label="number"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#case-details"
+        />
+    </th>
+    <td class="result-item-parties">
+        {{ parties }}
+    </td>
+    <td class="result-item-class">
+        {{ caseClass }}
+    </td>
+    <td class="result-item-situation">
+        <twig:LegalCase:SituationBadge
+            :situation="situation"
+        />
+    </td>
+    <td class="result-item-movement">
+        <p class="result-item-movement-title mb-0">
+            {{ lastMovement.title }}
+        </p>
+        <time
+            class="result-item-movement-date"
+            datetime="{{ lastMovement.date.format('Y-m-d H:i') }}"
+        >
+            {{ lastMovement.date.format('d/m/Y H:i') }}
+        </time>
+    </td>
+    <td class="result-item-actions">
+        <twig:Button
+            label="Detalhes"
+            icon="eye"
+            variant="secondary"
+            aria-label="Ver detalhes do processo {{ number }}"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#case-details"
+        />
+    </td>
+</tr>
