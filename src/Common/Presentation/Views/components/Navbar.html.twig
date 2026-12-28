@@ -1,0 +1,57 @@
+<nav {{ attributes.defaults({
+    class: 'navbar navbar-expand-lg',
+    'aria-label': 'Principal'
+}) }}>
+    <div class="container justify-content-start gap-2">
+        <twig:Button
+            label="Abrir menu"
+            icon="list"
+            class="d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menu"
+            :iconOnly="true"
+        />
+
+        <a
+            href="/"
+            class="navbar-brand m-0 p-0"
+        >
+            <twig:Logo />
+        </a>
+
+        <twig:Drawer
+            id="menu"
+            title="Menu"
+            placement="start"
+        >
+            <twig:block name="title">
+                <twig:Logo />
+            </twig:block>
+
+            <twig:block name="content">
+                <ul class="navbar-nav gap-1 gap-lg-2">
+                    {% for link in links %}
+                        {% set active = link.active ?? false %}
+                        <li class="nav-item">
+                            <a
+                                href="{{ link.href }}"
+                                class="nav-link
+                                d-flex align-items-center
+                                {{ active ? 'active' }}"
+                                {% if active %}
+                                    aria-current="page"
+                                {% endif %}
+                            >
+                                <i
+                                    class="bi bi-{{ link.icon }}"
+                                    aria-hidden="true"
+                                ></i>
+                                {{ link.label }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </twig:block>
+        </twig:Drawer>
+    </div>
+</nav>

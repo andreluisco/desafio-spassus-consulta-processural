@@ -111,3 +111,24 @@ test('renders drawer on the right', function (?string $placement) {
 })->with(
     [null, 'brobous']
 );
+
+/**
+ * Test for a custom title: replaces the text
+ */
+test('renders drawer with custom title', function () {
+    $title = $this->renderTwigComponent(
+        'Drawer',
+        [
+            'id' => 'menu',
+            'title' => 'Menu',
+        ],
+        blocks: ['title' => '<strong>Portal Jurídico</strong>']
+    )
+    ->crawler()
+    ->filter('.offcanvas-title');
+
+    expect($title->filter('strong')->count())
+            ->toBe(1)
+        ->and($title->text())
+            ->toBe('Portal Jurídico');
+});

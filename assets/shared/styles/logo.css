@@ -1,0 +1,5 @@
+/* The colour comes from the place where the logo is used */
+.logo {
+    gap: 10px;
+    font: 600 1.25rem/1 var(--font-heading);
+}
