@@ -52,7 +52,21 @@ Não é necessário instalar PHP, Composer ou PostgreSQL na máquina.
    docker compose exec web composer install
    ```
 
-5. Acesse http://localhost:8080 (ou na porta definida em `LOCAL_PORT`)
+5. Crie as tabelas do banco:
+
+   ```bash
+   docker compose exec web bin/console doctrine:migrations:migrate --no-interaction
+   ```
+
+6. Preencha o banco com os dados fictícios:
+
+   ```bash
+   docker compose exec web bin/console doctrine:fixtures:load --no-interaction
+   ```
+
+   > Este comando apaga os dados atuais do banco antes de criar os novos.
+
+7. Acesse http://localhost:8080 (ou na porta definida em `LOCAL_PORT`)
 
 ### Configuração
 
@@ -61,6 +75,24 @@ As portas e as credenciais do banco ficam no arquivo `.env`.
 > Se alguma das portas já estiver em uso, altere no bloco "Ports on the local machine (host)" do .env e execute o passo 3 novamente.
 
 >  Para acessar o banco com um cliente SQL, use o host localhost, a porta `DB_PORTALJURIDICO_PORT` e as credenciais do bloco "Database Credentials" do .env.
+
+### Testes
+
+Os testes usam um banco separado, `app_test`. Crie o banco e as tabelas uma única vez:
+
+```bash
+docker compose exec web bin/console doctrine:database:create --env=test --if-not-exists
+```
+
+```bash
+docker compose exec web bin/console doctrine:migrations:migrate --env=test --no-interaction
+```
+
+Execute os testes:
+
+```bash
+docker compose exec web vendor/bin/pest
+```
 
 ### Comandos úteis
 
@@ -71,6 +103,51 @@ As portas e as credenciais do banco ficam no arquivo `.env`.
 | Abrir um terminal no container | `docker compose exec web bash` |
 | Parar, mantendo os dados | `docker compose down` |
 | Parar e **apagar os dados do banco** | `docker compose down -v` |
+
+## Decisões técnicas
+
+### Organização do código
+
+O código é dividido em módulos: `LegalCase` tem tudo sobre processos e `Common` tem o que serve para qualquer módulo. `LegalCase` pode usar `Common`, nunca o contrário.
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/LegalCase/Domain` | Entidades, listas fixas (enums) e a interface do repositório |
+| `src/LegalCase/Infrastructure` | Consultas ao banco e dados fictícios |
+| `src/LegalCase/Presentation` | Controllers, componentes e páginas de processos |
+| `src/Common/Presentation` | Componentes de uso geral: `Button`, `Badge`, `InputText`, `Select`, `IndicatorCard`, `Drawer`... |
+| `assets/modules/legal-case` | JavaScript e CSS de processos |
+| `assets/shared` e `assets/core` | CSS dos componentes de uso geral, cores e tipografia |
+
+### Banco de dados
+
+As tabelas seguem o modelo de dados do desafio, com estas mudanças:
+
+- **`situacao` e `polo` são enums do PHP, não tabelas.** São listas fixas e o código depende dos valores, por exemplo para a cor do badge. O banco também valida os valores, com `CHECK`.
+- **`data_ultima_mov` é atualizada por um trigger.** A data acompanha sempre a tabela `movimentacao`, mesmo quando a alteração é feita direto no banco.
+- **`cpf_cnpj` é único**, para não repetir a mesma pessoa ou empresa.
+- **`advogado` é um booleano**, no lugar de `S` ou `N`.
+- **`descricao` de `processo` não foi criada**, porque nenhuma tela usa esse campo.
+
+A busca por parte ignora acentos e maiúsculas: "flavia" encontra "Flávia". Para isso é usada a extensão `unaccent` do PostgreSQL.
+
+### Dados fictícios
+
+São 12 processos, 4 em cada situação, criados com a biblioteca Faker. Nenhum dado é real. Os nomes e números gerados são sempre os mesmos.
+
+### Busca sem recarregar a página
+
+O JavaScript pede a mesma URL da página e troca só os indicadores e os resultados. O HTML vem sempre do Twig, que escapa o conteúdo, e não é preciso manter uma API separada. Os filtros ficam na URL: o botão "Voltar" funciona e o link de uma busca pode ser compartilhado.
+
+### Favoritos
+
+Os favoritos ficam em um cookie do navegador, com os números dos processos. O projeto não tem login, então uma tabela no banco não teria um usuário para relacionar. Com o cookie, o Symfony monta a página de favoritos com o mesmo componente de lista da consulta.
+
+A limitação é que os favoritos existem só naquele navegador. Em um sistema com login, eles ficariam no banco.
+
+### Front-end sem Node
+
+Os arquivos CSS e JavaScript são servidos pelo AssetMapper do Symfony. Não há etapa de build e não é necessário instalar Node ou NPM.
 
 ## Cenário
 

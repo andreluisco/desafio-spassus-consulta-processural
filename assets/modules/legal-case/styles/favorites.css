@@ -1,0 +1,14 @@
+/* Mobile: only the total, right below the page title */
+@media (max-width: 767.98px) {
+    .favorites .result-list {
+        margin-top: -16px;
+    }
+
+    .favorites .result-list-header h2 {
+        position: absolute;
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+    }
+}

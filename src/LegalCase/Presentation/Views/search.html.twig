@@ -1,181 +1,39 @@
-{% extends 'base.html.twig' %}
+{% extends '@LegalCase/layout.html.twig' %}
 
-{% block title %}Consulta Processual{% endblock %}
+{% block title %}Consulta de processos{% endblock %}
 
-{% block body %}
-    <twig:Navbar
-        :links="[
-            {
-                label: 'Processos',
-                icon: 'folder2',
-                href: '/',
-                active: true,
-            },
-            {
-                label: 'Favoritos',
-                icon: 'star',
-                href: '#',
-            },
-        ]"
-    />
+{% block main %}
+    <main
+        class="page container d-flex flex-column"
+        data-controller="search"
+        data-action="popstate@window->search#navigate"
+    >
+        <header>
+            <h1 class="mb-0">
+                Consulta de processos
+            </h1>
+            <p class="page-subtitle d-none d-md-block mb-0">
+                Pesquise e acompanhe processos judiciais
+                de forma rápida e segura.
+            </p>
+        </header>
 
-    <main class="container py-5">
-        <h1 class="mb-4">Consulta Processual</h1>
+        <twig:LegalCase:SearchFilters
+            :number="filters.number"
+            :party="filters.party"
+            :situation="filters.situation.value ?? ''"
+        />
 
-        {# Temporary: components preview, remove when building the real page #}
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">Button</h2>
-
-            <div class="table-responsive">
-                <table class="table align-middle mb-0" style="--bs-table-bg: transparent">
-                    <thead>
-                    <tr>
-                        <th scope="col">Variant</th>
-                        <th scope="col">Label</th>
-                        <th scope="col">Icon and label</th>
-                        <th scope="col">Icon only</th>
-                        <th scope="col">Disabled</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {% for variant in ['primary', 'secondary', 'link'] %}
-                        <tr>
-                            <th scope="row">{{ variant }}</th>
-                            <td><twig:Button label="Buscar" :variant="variant" /></td>
-                            <td><twig:Button label="Buscar" icon="search" :variant="variant" /></td>
-                            <td><twig:Button label="Buscar" icon="search" :variant="variant" :iconOnly="true" /></td>
-                            <td><twig:Button label="Buscar" icon="search" :variant="variant" :disabled="true" /></td>
-                        </tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
-                InputText
-            </h2>
-
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <twig:InputText
-                        label="Placeholder"
-                        name="preview-placeholder"
-                        placeholder="Nome da parte"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:InputText
-                        label="Icon"
-                        name="preview-icon"
-                        icon="search"
-                        placeholder="Nome da parte"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:InputText
-                        label="Filled"
-                        name="preview-filled"
-                        icon="search"
-                        value="Maria Fictícia"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:InputText
-                        label="Disabled"
-                        name="preview-disabled"
-                        icon="search"
-                        value="Maria Fictícia"
-                        :disabled="true"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:InputText
-                        label="Error"
-                        name="preview-error"
-                        icon="search"
-                        value="Ma"
-                        error="Informe ao menos 3 letras."
-                    />
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
-                Select
-            </h2>
-
-            {% set options = {
-                '': 'Todas',
-                'em-andamento': 'Em andamento',
-                'aguardando-ato': 'Aguardando ato',
-                'baixado': 'Baixado',
-            } %}
-
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <twig:Select
-                        label="Default"
-                        name="preview-select"
-                        :options="options"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:Select
-                        label="Selected"
-                        name="preview-selected"
-                        value="baixado"
-                        :options="options"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:Select
-                        label="Disabled"
-                        name="preview-select-disabled"
-                        :disabled="true"
-                        :options="options"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:Select
-                        label="Error"
-                        name="preview-select-error"
-                        error="Escolha uma situação."
-                        :options="options"
-                    />
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <twig:Select
-                        label="Hidden label"
-                        name="preview-hidden-label"
-                        :hideLabel="true"
-                        :options="options"
-                    />
-                </div>
-            </div>
-        </section>
-
-        <section class="mb-4">
-            <h2 class="mb-3">
-                IndicatorCard
-            </h2>
-
-            <div class="row g-3 g-lg-4">
+        <section
+            aria-label="Indicadores"
+            data-search-target="indicators"
+        >
+            <div class="indicators row">
                 <div class="col-6 col-lg-3">
                     <twig:IndicatorCard
-                        label="Processos"
+                        label="Processos encontrados"
                         icon="folder2"
-                        :value="1248"
+                        :value="cases | length"
                     />
                 </div>
 
@@ -184,7 +42,7 @@
                         label="Em andamento"
                         icon="arrow-repeat"
                         variant="info"
-                        :value="328"
+                        :value="totals.andamento"
                     />
                 </div>
 
@@ -193,7 +51,7 @@
                         label="Aguardando ato"
                         icon="hourglass-split"
                         variant="warning"
-                        :value="632"
+                        :value="totals.aguardando"
                     />
                 </div>
 
@@ -202,223 +60,66 @@
                         label="Baixados"
                         icon="check-circle"
                         variant="success"
-                        :value="288"
+                        :value="totals.baixado"
                     />
                 </div>
             </div>
         </section>
 
-        <section class="mb-4">
-            <h2 class="mb-3">
-                StateMessage
-            </h2>
+        <div data-search-target="state"></div>
 
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <twig:StateMessage
-                        title="Buscando processos..."
-                        text="Os resultados aparecem aqui em instantes."
-                        :loading="true"
-                    />
-                </div>
-
-                <div class="col-lg-6">
-                    <twig:StateMessage
-                        title="Nenhum processo encontrado"
-                        text="Revise o número, o nome da parte ou a situação e tente novamente."
-                        icon="inbox"
-                        :button="{
-                            label: 'Limpar filtros',
-                            variant: 'secondary',
-                        }"
-                    />
-                </div>
-
-                <div class="col-lg-6">
-                    <twig:StateMessage
-                        title="Não foi possível consultar os processos"
-                        text="Verifique sua conexão e tente novamente."
-                        icon="exclamation-triangle"
-                        variant="danger"
-                        :button="{
-                            label: 'Tentar novamente',
-                            icon: 'arrow-repeat',
-                            variant: 'secondary',
-                        }"
-                    />
-                </div>
-
-                <div class="col-lg-6">
-                    <twig:StateMessage
-                        title="Você ainda não tem favoritos"
-                        text="Use a estrela nos resultados da consulta para acompanhar um processo por aqui."
-                        icon="star"
-                        variant="warning"
-                        :button="{
-                            label: 'Ir para a consulta',
-                            icon: 'search',
-                        }"
-                    />
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
-                SituationBadge
-            </h2>
-
-            <div class="d-flex flex-wrap gap-3">
-                <twig:LegalCase:SituationBadge
-                    situation="andamento"
+        <div
+            data-search-target="results"
+            tabindex="-1"
+        >
+            {% if cases %}
+                <twig:LegalCase:ResultList
+                    :total="cases | length"
+                    :cases="cases"
+                    :sort="filters.sort.value"
                 />
-
-                <twig:LegalCase:SituationBadge
-                    situation="aguardando"
+            {% else %}
+                <twig:StateMessage
+                    title="Nenhum processo encontrado"
+                    text="Revise o número, o nome da parte ou a situação e tente novamente."
+                    icon="inbox"
+                    :button="{
+                        label: 'Limpar filtros',
+                        variant: 'secondary',
+                        'data-action': 'search#clear',
+                    }"
                 />
+            {% endif %}
+        </div>
 
-                <twig:LegalCase:SituationBadge
-                    situation="baixado"
-                />
-            </div>
-        </section>
+        <p
+            class="visually-hidden"
+            role="status"
+            data-search-target="status"
+        ></p>
 
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
-                TimelineItem
-            </h2>
-
-            <ol class="list-unstyled mb-0">
-                <twig:TimelineItem
-                    title="Despacho"
-                    description="Proferido despacho."
-                    :date="date('2026-11-17 14:32')"
-                    :current="true"
-                />
-
-                <twig:TimelineItem
-                    title="Conclusão ao juiz"
-                    description="Conclusos para decisão."
-                    :date="date('2026-11-14 09:15')"
-                />
-
-                <twig:TimelineItem
-                    title="Distribuição"
-                    description="Processo distribuído por sorteio."
-                    :date="date('2026-11-10 10:05')"
-                />
-            </ol>
-        </section>
-
-        <section class="bg-white rounded-4 p-4 mb-4">
-            <h2 class="mb-3">
-                Drawer
-            </h2>
-
-            <div class="d-flex flex-wrap gap-3">
-                <twig:Button
-                    label="Open details"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#case-details"
-                />
-
-                <twig:Button
-                    label="Open menu"
-                    variant="secondary"
-                    data-bs-toggle="offcanvas"
-                    data-bs-target="#preview-menu"
-                />
-            </div>
-
-            <twig:Drawer
-                id="case-details"
-                title="Detalhes do processo"
-            >
-                <twig:LegalCase:CaseDetails
-                    number="0001234-56.2024.8.19.0001"
-                    caseClass="Ação Civil Pública"
-                    parties="João da Silva × Município de Vila Nova"
-                    situation="andamento"
-                    :distributedAt="date('2024-01-10')"
-                    :movements="[
-                        {
-                            title: 'Despacho',
-                            date: date('2026-11-17 14:32'),
-                            description: 'Proferido despacho.',
-                        },
-                        {
-                            title: 'Conclusão ao juiz',
-                            date: date('2026-11-14 09:15'),
-                            description: 'Conclusos para decisão.',
-                        },
-                        {
-                            title: 'Distribuição',
-                            date: date('2024-01-10 10:05'),
-                            description: 'Processo distribuído por sorteio.',
-                        },
-                    ]"
-                />
-            </twig:Drawer>
-
-            <twig:Drawer
-                id="preview-menu"
-                title="Menu"
-                placement="start"
-            >
-                <p>
-                    Menu links go here.
-                </p>
-            </twig:Drawer>
-        </section>
-
-        <section class="mb-4">
-            <h2 class="mb-3">
-                ResultList
-            </h2>
-
-            <twig:LegalCase:ResultList
-                :total="3"
-                :cases="[
-                    {
-                        number: '0001234-56.2024.8.19.0001',
-                        parties: 'João da Silva × Município de Vila Nova',
-                        caseClass: 'Ação Civil Pública',
-                        situation: 'andamento',
-                        lastMovement: {
-                            title: 'Despacho',
-                            date: date('2026-11-17 14:32'),
-                        },
-                    },
-                    {
-                        number: '0004321-65.2023.8.19.0002',
-                        parties: 'Maria Fictícia × Empresa Exemplo',
-                        caseClass: 'Procedimento Comum',
-                        situation: 'aguardando',
-                        lastMovement: {
-                            title: 'Conclusão ao juiz',
-                            date: date('2026-11-14 09:15'),
-                        },
-                    },
-                    {
-                        number: '0007890-12.2022.8.19.0003',
-                        parties: 'Cooperativa Modelo × Construtora Horizonte Imaginário',
-                        caseClass: 'Execução de Título Extrajudicial',
-                        situation: 'baixado',
-                        lastMovement: {
-                            title: 'Baixa definitiva',
-                            date: date('2026-10-02 11:20'),
-                        },
-                    },
-                ]"
+        <template data-search-target="loading">
+            <twig:StateMessage
+                title="Buscando processos..."
+                text="Os resultados aparecem aqui em instantes."
+                :loading="true"
             />
-        </section>
+        </template>
 
-        <section class="mb-4">
-            <h2 class="mb-3">
-                SearchFilters
-            </h2>
-
-            <twig:LegalCase:SearchFilters />
-        </section>
+        <template data-search-target="error">
+            <twig:StateMessage
+                title="Não foi possível consultar os processos"
+                text="Verifique sua conexão e tente novamente."
+                icon="exclamation-triangle"
+                variant="danger"
+                role="alert"
+                :button="{
+                    label: 'Tentar novamente',
+                    icon: 'arrow-repeat',
+                    variant: 'secondary',
+                    'data-action': 'search#retry',
+                }"
+            />
+        </template>
     </main>
 {% endblock %}

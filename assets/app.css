@@ -7,6 +7,9 @@
 /* TYPOGRAPHY */
 @import './core/styles/typography.css';
 
+/* PAGE LAYOUT */
+@import './shared/styles/page.css';
+
 /* SHARED COMPONENTS */
 @import './shared/styles/button.css';
 @import './shared/styles/input-text.css';
@@ -25,3 +28,5 @@
 @import './modules/legal-case/styles/result-item.css';
 @import './modules/legal-case/styles/result-list.css';
 @import './modules/legal-case/styles/search-filters.css';
+@import './modules/legal-case/styles/favorite-button.css';
+@import './modules/legal-case/styles/favorites.css';

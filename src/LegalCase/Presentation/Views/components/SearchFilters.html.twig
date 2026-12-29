@@ -1,7 +1,10 @@
 <form {{ attributes.defaults({
+    id: 'search-filters',
     class: 'search-filters accordion',
     method: 'get',
-    role: 'search'
+    role: 'search',
+    'data-search-target': 'form',
+    'data-action': 'search#submit'
 }) }}>
     <h2 class="accordion-header d-md-none">
         <button
@@ -51,12 +54,7 @@
                         label="Situação"
                         name="situacao"
                         :value="situation"
-                        :options="{
-                            '': 'Todas',
-                            andamento: 'Em andamento',
-                            aguardando: 'Aguardando ato',
-                            baixado: 'Baixado',
-                        }"
+                        :options="this.situations"
                     />
                 </div>
 

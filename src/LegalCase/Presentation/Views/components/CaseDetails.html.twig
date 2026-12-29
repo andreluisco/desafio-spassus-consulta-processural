@@ -1,9 +1,15 @@
 <div {{ attributes.defaults({
     class: 'case-details d-flex flex-column gap-4'
 }) }}>
-    <h3 class="case-details-number mb-0">
-        {{ number }}
-    </h3>
+    <div class="d-flex align-items-center justify-content-between">
+        <h3 class="case-details-number mb-0">
+            {{ number }}
+        </h3>
+
+        <twig:LegalCase:FavoriteButton
+            :number="number"
+        />
+    </div>
 
     <dl class="case-details-data d-flex flex-column mb-0">
         <twig:DataItem

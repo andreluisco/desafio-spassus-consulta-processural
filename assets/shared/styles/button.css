@@ -36,8 +36,8 @@
     border-color: transparent;
     color: var(--text-on-dark);
 
-    &:enabled:hover,
-    &:enabled:active {
+    &:not(:disabled):hover,
+    &:not(:disabled):active {
         background-color: var(--text-primary);
         border-color: transparent;
         color: var(--text-on-dark);
@@ -51,8 +51,8 @@
     border-color: var(--border-input);
     color: var(--text-link);
 
-    &:enabled:hover,
-    &:enabled:active {
+    &:not(:disabled):hover,
+    &:not(:disabled):active {
         background-color: var(--bg-primary-subtle);
         border-color: var(--border-input);
         color: var(--text-link);
@@ -68,8 +68,8 @@
     color: var(--text-link);
     text-decoration: none;
 
-    &:enabled:hover,
-    &:enabled:active {
+    &:not(:disabled):hover,
+    &:not(:disabled):active {
         color: var(--text-primary);
     }
 }

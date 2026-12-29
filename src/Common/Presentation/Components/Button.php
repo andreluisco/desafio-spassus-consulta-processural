@@ -32,6 +32,11 @@ final class Button
     public ?string $icon = null;
     public bool $iconOnly = false;
 
+    /**
+     * With an address, the button is a link
+     */
+    public ?string $href = null;
+
     public function mount(
         ?string $variant = null,
         bool $iconOnly = false

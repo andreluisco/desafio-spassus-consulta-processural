@@ -36,14 +36,9 @@ final readonly class DoctrineProcessoRepository
 
     public function search(ProcessoFilters $filters): array
     {
-        // Loads everything the list shows in a single query
-        $query = $this->filteredBy($filters)
-            ->select('c', 'class', 'cp', 'party', 'm', 'type')
-            ->join('c.class', 'class')
-            ->leftJoin('c.parties', 'cp')
-            ->leftJoin('cp.party', 'party')
-            ->leftJoin('c.movements', 'm')
-            ->leftJoin('m.type', 'type');
+        $query = $this->withListData(
+            $this->filteredBy($filters)
+        );
 
         match ($filters->sort) {
             ProcessoSort::LastMovement => $query
@@ -55,6 +50,25 @@ final readonly class DoctrineProcessoRepository
 
         return $query
             ->addOrderBy('c.id')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findByNumber(string $number): ?Processo
+    {
+        return $this->entityManager
+            ->getRepository(Processo::class)
+            ->findOneBy(['number' => $number]);
+    }
+
+    public function findByNumbers(array $numbers): array
+    {
+        $query = $this->filteredBy(new ProcessoFilters())
+            ->where('c.number IN (:numbers)')
+            ->setParameter('numbers', $numbers)
+            ->orderBy('c.lastMovementAt', 'DESC');
+
+        return $this->withListData($query)
             ->getQuery()
             ->getResult();
     }
@@ -78,6 +92,20 @@ final readonly class DoctrineProcessoRepository
         }
 
         return $totals;
+    }
+
+    /**
+     * Loads everything the list shows in a single query
+     */
+    private function withListData(QueryBuilder $query): QueryBuilder
+    {
+        return $query
+            ->select('c', 'class', 'cp', 'party', 'm', 'type')
+            ->join('c.class', 'class')
+            ->leftJoin('c.parties', 'cp')
+            ->leftJoin('cp.party', 'party')
+            ->leftJoin('c.movements', 'm')
+            ->leftJoin('m.type', 'type');
     }
 
     private function filteredBy(ProcessoFilters $filters): QueryBuilder

@@ -1,0 +1,53 @@
+{% extends '@LegalCase/layout.html.twig' %}
+
+{% block title %}Meus favoritos{% endblock %}
+
+{% block main %}
+    <main
+        class="favorites page container d-flex flex-column"
+        data-controller="favorites"
+        data-action="
+            favorite:change@window->favorites#refresh
+            pageshow@window->favorites#restore
+        "
+    >
+        <header>
+            <h1 class="mb-0">
+                Meus favoritos
+            </h1>
+            <p class="page-subtitle d-none d-md-block mb-0">
+                Processos que você marcou com a estrela
+                para acompanhar.
+            </p>
+        </header>
+
+        <div
+            data-favorites-target="list"
+            {{ cases ? '' : 'hidden' }}
+        >
+            <twig:LegalCase:ResultList
+                title="Favoritos"
+                :total="cases | length"
+                :cases="cases"
+                :sortable="false"
+            />
+        </div>
+
+        <div
+            data-favorites-target="empty"
+            {{ cases ? 'hidden' : '' }}
+        >
+            <twig:StateMessage
+                title="Você ainda não tem favoritos"
+                text="Use a estrela nos resultados da consulta para acompanhar um processo por aqui."
+                icon="star"
+                variant="warning"
+                :button="{
+                    label: 'Ir para a consulta',
+                    icon: 'search',
+                    href: path('legal_case_search'),
+                }"
+            />
+        </div>
+    </main>
+{% endblock %}

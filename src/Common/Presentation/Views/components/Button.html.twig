@@ -1,6 +1,9 @@
-<button{{
+{% set tag = href ? 'a' : 'button' %}
+
+<{{ tag }}{{
     attributes.defaults({
-        type: 'button',
+        type: href ? false : 'button',
+        href: href ?? false,
         class: 'btn btn-' ~ variant ~ (iconOnly ? ' btn-icon')
     })
 }}>
@@ -11,4 +14,4 @@
     <span class="{{ iconOnly ? 'visually-hidden' : 'btn-label' }}">
         {{ label }}
     </span>
-</button>
+</{{ tag }}>
